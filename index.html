@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10101d">
+<meta name="description" content="Nishu Gautam - BCA student, web developer, technology enthusiast and creative digital explorer.">
+<meta property="og:title" content="Nishu Gautam | Digital Universe">
+<meta property="og:description" content="Explore my digital world, skills, projects and creative journey.">
 <title>Nishu Gautam | Digital Universe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,627 +17,716 @@
 :root{
  --bg:#10101d;
  --panel:#191a2c;
+ --panel2:#22243a;
  --purple:#9875f5;
  --blue:#52b8f5;
- --orange:#ffab67;
  --teal:#50d6b2;
- --pink:#ed83c5;
+ --orange:#ffab67;
  --white:#fff;
  --muted:#a6a6ba;
+ --border:#ffffff19;
+ --header:#10101ded;
+}
+body.light{
+ --bg:#f4f5fb;
+ --panel:#fff;
+ --panel2:#e9ebf6;
+ --white:#191a2c;
+ --muted:#62677c;
+ --border:#20204020;
+ --header:#f4f5fbed;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
  background:var(--bg);color:var(--white);
- font-family:Inter,Arial,sans-serif;
- overflow-x:hidden;
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;transition:background .3s,color .3s;
 }
 a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
 img{max-width:100%;display:block}
 .container{width:min(1150px,90%);margin:auto}
-
-/* INTRO SCREEN */
-.intro{
- position:fixed;inset:0;z-index:1000;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;background:#10101d;
- transition:opacity .7s,visibility .7s;
-}
-.intro.done{opacity:0;visibility:hidden;pointer-events:none}
-.intro-logo{
- font:800 clamp(40px,9vw,75px) "Space Grotesk";
- background:linear-gradient(90deg,var(--blue),var(--purple),var(--orange));
+.gradient{
+ background:linear-gradient(100deg,#a78bfa,#52b8f5,#50d6b2,#ffab67);
  -webkit-background-clip:text;color:transparent;
- animation:logoPulse 1.4s ease infinite alternate;
+ background-size:200%;
+ animation:flow 6s linear infinite;
 }
-.intro-line{
- width:150px;height:3px;background:#ffffff18;
- margin-top:25px;border-radius:10px;overflow:hidden;
-}
-.intro-line:after{
- content:"";display:block;height:100%;width:100%;
- background:linear-gradient(90deg,var(--blue),var(--purple));
- animation:loading 1.5s ease;
-}
-@keyframes loading{from{width:0}to{width:100%}}
-@keyframes logoPulse{to{transform:scale(1.05);filter:brightness(1.3)}}
+@keyframes flow{to{background-position:200% center}}
 
-/* ANIMATED BACKGROUND */
+/* PROGRESS BAR */
+#progress{
+ position:fixed;top:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,var(--purple),var(--blue),var(--teal));
+ z-index:1001;
+}
+
+/* BACKGROUND */
 #particles{
  position:fixed;inset:0;width:100%;height:100%;
  z-index:-3;pointer-events:none;
 }
-.background-effects{
- position:fixed;inset:0;z-index:-2;
- overflow:hidden;pointer-events:none;
-}
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:-2;pointer-events:none}
 .blob{
- position:absolute;width:380px;height:380px;
- border-radius:50%;filter:blur(100px);
- opacity:.18;animation:blobMove 16s ease-in-out infinite alternate;
+ position:absolute;width:350px;height:350px;border-radius:50%;
+ filter:blur(110px);opacity:.17;animation:float 15s infinite alternate;
 }
-.blob.one{background:#8b5cf6;top:-180px;left:-100px}
-.blob.two{background:#168fe5;right:-150px;top:30%;animation-delay:-5s}
-.blob.three{background:#e88c5d;bottom:-200px;left:35%;animation-delay:-9s}
-.blob.four{background:#22b99c;top:50%;left:-200px;animation-delay:-3s}
-@keyframes blobMove{
- 0%{transform:translate(0,0) scale(1)}
- 50%{transform:translate(90px,70px) scale(1.25)}
- 100%{transform:translate(-60px,110px) scale(.9)}
-}
+.b1{background:#8659f5;top:-180px;left:-100px}
+.b2{background:#168fe5;right:-150px;top:30%}
+.b3{background:#20b99c;bottom:-180px;left:35%}
+@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
 .grid-bg{
  position:fixed;inset:0;z-index:-1;pointer-events:none;
  background-image:linear-gradient(#ffffff06 1px,transparent 1px),
  linear-gradient(90deg,#ffffff06 1px,transparent 1px);
  background-size:55px 55px;
 }
-.mouse-light{
- position:fixed;top:0;left:0;width:350px;height:350px;
- border-radius:50%;pointer-events:none;z-index:-1;
- background:radial-gradient(circle,#9472f51a,transparent 70%);
- transform:translate(-50%,-50%);
+body.light .grid-bg{
+ background-image:linear-gradient(#00000008 1px,transparent 1px),
+ linear-gradient(90deg,#00000008 1px,transparent 1px);
 }
 
-/* 3D FLOATING SHAPES */
-.floating-shape{
- position:absolute;pointer-events:none;
- border:1px solid #ffffff30;
- background:linear-gradient(135deg,#ffffff19,#ffffff03);
- backdrop-filter:blur(8px);
- box-shadow:inset 0 0 25px #ffffff08,0 15px 50px #0004;
- animation:float3d 8s ease-in-out infinite;
-}
-.sphere{width:65px;height:65px;border-radius:50%}
-.cube{width:55px;height:55px;border-radius:13px;transform:rotate(30deg)}
-.shape1{top:12%;right:9%;animation-delay:-2s}
-.shape2{top:65%;right:4%;animation-delay:-4s}
-.shape3{bottom:10%;left:7%;animation-delay:-1s}
-@keyframes float3d{
- 0%,100%{transform:translateY(0) rotate(0deg)}
- 50%{transform:translateY(-30px) rotate(25deg)}
-}
-
-/* NAVIGATION */
+/* HEADER */
 header{
  position:sticky;top:0;z-index:100;
- background:#10101de9;backdrop-filter:blur(18px);
- border-bottom:1px solid #ffffff16;
+ background:var(--header);backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
 }
 .nav{
  height:76px;display:flex;align-items:center;
  justify-content:space-between;
 }
-.logo{font:800 25px "Space Grotesk";letter-spacing:-1px}
+.logo{font:800 26px "Space Grotesk";letter-spacing:-1px}
 .logo span{color:var(--purple)}
-.navlinks{display:flex;gap:25px}
+.navlinks{display:flex;align-items:center;gap:23px}
 .navlinks a{
- font-size:13px;color:#c8c8d8;
- padding:9px 0;position:relative;
-}
-.navlinks a:after{
- content:"";position:absolute;bottom:0;left:0;
- width:0;height:2px;background:var(--blue);
- transition:.3s;
+ font-size:12px;color:var(--muted);transition:.3s;
 }
 .navlinks a:hover,.navlinks a.active{color:var(--blue)}
-.navlinks a.active:after,.navlinks a:hover:after{width:100%}
-.menu{
- display:none;background:#25243a;color:white;
- border:1px solid #ffffff25;padding:9px 13px;border-radius:8px;
+.nav-actions{display:flex;gap:10px;align-items:center}
+.icon-btn,.menu{
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--white);border-radius:9px;padding:10px 12px;
 }
+.menu{display:none}
 
-/* PAGE TRANSITIONS */
-.page{display:none!important}
-.page.active.hero{display:grid!important}
-.page.active:not(.hero){display:block!important}
-.page.active{animation:pageEnter .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes pageEnter{
- 0%{opacity:0;filter:blur(10px);transform:translateY(18px) scale(.99)}
- 100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
-}
-.page-cover{
- position:fixed;inset:0;z-index:90;
- background:linear-gradient(110deg,#9875f5,#52b8f5,#ffab67);
- transform:scaleX(0);transform-origin:right;
- pointer-events:none;
-}
-.page-cover.play{animation:cover .55s ease}
-@keyframes cover{
- 0%{transform:scaleX(0);transform-origin:right}
- 45%{transform:scaleX(1);transform-origin:right}
- 55%{transform-origin:left}
- 100%{transform:scaleX(0);transform-origin:left}
-}
-
-/* COMMON */
+/* HERO */
 .hero{
- min-height:680px;grid-template-columns:1fr 1fr;
- gap:45px;align-items:center;padding:75px 0;
+ min-height:680px;display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:50px;align-items:center;padding:75px 0;
 }
 .pill{
  display:inline-block;padding:10px 15px;
  border-radius:30px;background:#9875f51c;
- border:1px solid #9875f555;color:#c8b7ff;
- font-size:11px;letter-spacing:1px;margin-bottom:25px;
+ border:1px solid #9875f555;color:#bba8ff;
+ font-size:10px;letter-spacing:1.5px;margin-bottom:25px;
 }
-h1{
- font:700 clamp(42px,6vw,72px)/1.1 "Space Grotesk";
- letter-spacing:-2px;margin-bottom:20px;
+.hero h1{
+ font:700 clamp(42px,6vw,75px)/1.1 "Space Grotesk";
+ letter-spacing:-3px;margin-bottom:20px;
 }
-.gradient{
- background:linear-gradient(100deg,#a78bfa,#52b8f5,#50d6b2,#ffab67);
- background-size:200%;
- -webkit-background-clip:text;color:transparent;
- animation:colorFlow 6s linear infinite;
-}
-@keyframes colorFlow{to{background-position:200% center}}
-.hero h2{font-size:20px;color:#e2e1ed;margin-bottom:17px}
-.hero p{color:var(--muted);line-height:1.9;font-size:14px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.hero h2{font-size:20px;margin-bottom:15px}
+.hero p{color:var(--muted);font-size:14px;line-height:1.9}
+.typing{color:var(--teal)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
 .btn{
- display:inline-block;padding:14px 22px;border-radius:9px;
- border:1px solid #ffffff35;font-size:13px;font-weight:700;
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;padding:13px 21px;border-radius:9px;
+ border:1px solid var(--border);font-size:12px;font-weight:700;
  transition:.3s;
 }
 .btn.primary{
- border:0;background:linear-gradient(100deg,#8766e9,#478ee9);
- color:white;
+ background:linear-gradient(110deg,#8663e9,#478fe9);
+ border:0;color:white;
 }
-.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #7754db44}
-.hero-image{position:relative;perspective:900px}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #7754db40}
+.hero-image{position:relative}
 .hero-image img{
  width:100%;height:390px;object-fit:cover;
- border-radius:20px;border:1px solid #ffffff30;
- box-shadow:0 25px 80px #0008;
- transition:transform .4s;
+ border-radius:22px;border:1px solid var(--border);
+ box-shadow:0 25px 70px #0007;
 }
 .image-label{
- position:absolute;bottom:17px;left:17px;right:17px;
- padding:16px;background:#10101de8;
- border:1px solid #ffffff20;border-radius:12px;
- backdrop-filter:blur(12px);
+ position:absolute;bottom:16px;left:16px;right:16px;
+ padding:17px;background:#10101de8;
+ border:1px solid #ffffff25;border-radius:12px;
 }
 .image-label small{color:var(--teal);letter-spacing:2px}
-.image-label h3{margin-top:6px;font-size:16px}
+.image-label h3{margin-top:7px;font-size:16px}
+
+/* SECTION */
 .section{padding:85px 0}
 .section-head{text-align:center;margin-bottom:45px}
-.section-head small{color:var(--teal);letter-spacing:2px}
-.section-head h2{font:700 37px "Space Grotesk";margin:13px 0}
-.section-head p{color:var(--muted);font-size:13px}
+.section-head small{color:var(--teal);letter-spacing:2px;font-size:11px}
+.section-head h2{font:700 38px "Space Grotesk";margin:13px 0}
+.section-head p{color:var(--muted);font-size:13px;line-height:1.8}
 
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:35px}
-.stat{
- padding:23px 12px;text-align:center;border-radius:14px;
- background:linear-gradient(145deg,#25213c,#1b2638);
- border:1px solid #ffffff18;
-}
-.stat h3{font:700 30px "Space Grotesk";color:#b9a5ff;margin-bottom:8px}
-.stat p{font-size:11px;color:var(--muted)}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.about-grid img{width:100%;height:340px;object-fit:cover;border-radius:17px}
-.about-text h3{font:700 28px "Space Grotesk";margin-bottom:18px}
-.about-text p{color:var(--muted);font-size:14px;line-height:1.9}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.tag{
- padding:8px 12px;border-radius:7px;
- background:#9575f522;border:1px solid #9575f544;
- color:#c9b9ff;font-size:11px;
-}
-
-/* SKILLS */
+/* COMMON GRID */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{
- padding:27px;border-radius:15px;
- background:linear-gradient(145deg,#24213c,#19243a);
- border:1px solid #ffffff18;transition:.35s;
+ background:linear-gradient(145deg,var(--panel2),var(--panel));
+ border:1px solid var(--border);border-radius:15px;
+ padding:26px;transition:.3s;
 }
-.card:nth-child(3n+2){background:linear-gradient(145deg,#1e3440,#1c2035)}
-.card:nth-child(3n){background:linear-gradient(145deg,#3b293a,#1c2035)}
 .card:hover{
- transform:translateY(-8px) rotateX(3deg);
- border-color:#a78bfa;
- box-shadow:0 15px 35px #0005;
+ transform:translateY(-7px);
+ border-color:var(--purple);
+ box-shadow:0 15px 35px #0003;
 }
-.card .emoji{font-size:32px;margin-bottom:16px}
-.card h3{font-size:17px;margin-bottom:11px}
+.emoji{font-size:32px;margin-bottom:16px}
+.card h3{font-size:16px;margin-bottom:10px}
 .card p{color:var(--muted);font-size:12px;line-height:1.8}
 
+/* ABOUT */
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:38px;align-items:center;
+}
+.about-grid img{
+ height:340px;width:100%;object-fit:cover;
+ border-radius:17px;
+}
+.about-text h3{font:700 28px "Space Grotesk";margin-bottom:17px}
+.about-text p{color:var(--muted);font-size:13px;line-height:2}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.tag{
+ background:#9875f51c;color:#bba8ff;
+ border:1px solid #9875f544;
+ padding:8px 12px;border-radius:7px;font-size:11px;
+}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:35px}
+.stat{
+ text-align:center;padding:23px 10px;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;
+}
+.stat h3{font:700 29px "Space Grotesk";color:var(--purple)}
+.stat p{font-size:11px;color:var(--muted);margin-top:7px}
+
+/* SKILL BARS */
+.skill-item{margin-bottom:20px}
+.skill-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}
+.bar{height:8px;background:var(--panel2);border-radius:10px;overflow:hidden}
+.bar span{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--purple),var(--blue));
+ border-radius:10px;transition:width 1.5s ease;
+}
+
 /* PROJECTS */
-.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.project-tools{
+ display:flex;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;margin-bottom:25px;
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter{
- background:#24233a;color:#ccc;border:1px solid #ffffff22;
- padding:10px 17px;border-radius:30px;font-size:12px;
+ padding:9px 15px;border-radius:25px;
+ background:var(--panel);color:var(--muted);
+ border:1px solid var(--border);font-size:11px;
 }
 .filter.active{background:#8064df;color:white}
-.project{
- background:#1b1d30;border:1px solid #ffffff18;
- border-radius:15px;overflow:hidden;transition:.35s;
+.search{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:9px;padding:11px 14px;color:var(--white);
+ min-width:190px;outline:none;font-size:12px;
 }
-.project:hover{transform:translateY(-8px);border-color:#a78bfa}
+.project{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;overflow:hidden;transition:.3s;
+}
+.project:hover{transform:translateY(-7px);border-color:var(--purple)}
 .project.hide{display:none}
 .project img{
- width:100%;height:185px;object-fit:cover;transition:.5s;
+ height:185px;width:100%;object-fit:cover;
+ transition:.5s;
 }
-.project:hover img{transform:scale(1.06)}
+.project:hover img{transform:scale(1.05)}
 .project-content{padding:20px}
 .demo-label{
- display:inline-block;font-size:9px;letter-spacing:1px;
- padding:6px 9px;border-radius:5px;
- background:#ffab671c;color:#ffc38f;
- border:1px solid #ffab6755;margin-bottom:12px;
+ display:inline-block;padding:6px 9px;
+ background:#ffab671c;color:var(--orange);
+ border:1px solid #ffab6740;border-radius:5px;
+ font-size:9px;letter-spacing:1px;margin-bottom:12px;
 }
-.project h3{font-size:17px;margin-bottom:10px}
-.project p{color:var(--muted);font-size:12px;line-height:1.8}
+.project h3{font-size:16px;margin-bottom:9px}
+.project p{font-size:12px;color:var(--muted);line-height:1.8}
 .project button{
- background:none;border:0;color:#a9caff;
- font-size:12px;font-weight:700;margin-top:18px;
+ background:none;border:0;color:var(--blue);
+ margin-top:15px;font-size:12px;font-weight:700;
+}
+
+/* SERVICES */
+.service-icon{
+ width:48px;height:48px;display:grid;place-items:center;
+ border-radius:12px;background:#9875f522;
+ font-size:23px;margin-bottom:18px;
 }
 
 /* JOURNEY */
-.timeline{max-width:700px;margin:auto;border-left:2px solid #9575f5;padding-left:25px}
+.timeline{
+ max-width:700px;margin:auto;
+ border-left:2px solid var(--purple);padding-left:25px;
+}
 .timeline-card{
- position:relative;background:#1d2033;
- border:1px solid #ffffff17;border-radius:12px;
- padding:23px;margin-bottom:20px;
+ position:relative;background:var(--panel);
+ border:1px solid var(--border);padding:23px;
+ border-radius:12px;margin-bottom:20px;
 }
 .timeline-card:before{
  content:"";position:absolute;left:-32px;top:25px;
- width:11px;height:11px;background:var(--teal);border-radius:50%;
- box-shadow:0 0 10px #50d6b2;
+ width:11px;height:11px;border-radius:50%;
+ background:var(--teal);box-shadow:0 0 12px var(--teal);
 }
 .timeline-card small{color:var(--teal)}
 .timeline-card h3{margin:10px 0}
-.timeline-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.timeline-card p{color:var(--muted);font-size:12px;line-height:1.8}
 
 /* CONTACT */
 .contact-box{
- max-width:720px;margin:auto;text-align:center;
+ max-width:750px;margin:auto;text-align:center;
  padding:45px 22px;border-radius:20px;
  background:linear-gradient(130deg,#30234b,#183b4a,#392c46);
- border:1px solid #ffffff22;
+ border:1px solid #ffffff25;
 }
-.contact-box h3{font:700 29px "Space Grotesk";margin-bottom:15px}
-.contact-box p{font-size:13px;color:#d5d4e3;line-height:1.8}
+.contact-box h3{font:700 29px "Space Grotesk";margin-bottom:14px;color:white}
+.contact-box p{font-size:13px;color:#ddd;line-height:1.8}
 .email{display:block;color:#9ce4ff;margin:23px 0;overflow-wrap:anywhere}
+.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.socials a{
+ padding:10px 15px;border:1px solid #ffffff35;
+ border-radius:8px;font-size:12px;color:white;
+}
 
 /* FOOTER */
 footer{
+ border-top:1px solid var(--border);
  padding:30px 15px;text-align:center;
- border-top:1px solid #ffffff17;
- color:#9696ac;font-size:12px;line-height:2;
+ color:var(--muted);font-size:11px;line-height:2;
 }
-footer span{color:#bca8ff}
+footer span{color:var(--purple)}
 
-/* PROJECT POPUP */
+/* MODAL */
 .modal{
- position:fixed;inset:0;z-index:300;
+ position:fixed;inset:0;z-index:500;
  background:#000c;display:none;align-items:center;
  justify-content:center;padding:20px;
 }
 .modal.show{display:flex}
 .modal-box{
- width:100%;max-width:510px;padding:25px;
- background:#20233b;border:1px solid #a78bfa;
- border-radius:17px;position:relative;
- animation:pop .3s ease;
+ max-width:520px;width:100%;background:var(--panel);
+ border:1px solid var(--purple);border-radius:17px;
+ padding:24px;position:relative;
 }
-@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-box img{width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:18px}
-.modal-box h2{margin-bottom:12px;color:#c8b6ff}
-.modal-box p{font-size:13px;line-height:1.8;color:#c4c5d5}
+.modal-box img{
+ width:100%;height:190px;object-fit:cover;
+ border-radius:10px;margin-bottom:17px;
+}
+.modal-box h2{color:var(--purple);margin:10px 0}
+.modal-box p{font-size:13px;line-height:1.8;color:var(--muted)}
 .close{
- position:absolute;top:10px;right:10px;
- width:34px;height:34px;border-radius:50%;
- border:1px solid #ffffff30;background:#20233b;color:white;
+ position:absolute;right:10px;top:10px;
+ background:var(--panel);color:var(--white);
+ border:1px solid var(--border);border-radius:50%;
+ width:35px;height:35px;
 }
 
-@media(max-width:800px){
- .hero{grid-template-columns:1fr}
+/* BACK TO TOP */
+#topBtn{
+ position:fixed;right:20px;bottom:20px;
+ width:43px;height:43px;border:0;border-radius:12px;
+ background:linear-gradient(120deg,var(--purple),var(--blue));
+ color:white;font-size:19px;display:none;z-index:90;
+ box-shadow:0 5px 20px #0005;
+}
+#topBtn.show{display:block}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+ .navlinks{gap:13px}
+ .navlinks a{font-size:10px}
+ .hero{grid-template-columns:1fr;gap:35px}
  .about-grid{grid-template-columns:1fr}
  .grid{grid-template-columns:repeat(2,1fr)}
- .hero-image img{height:300px}
 }
-@media(max-width:550px){
+@media(max-width:600px){
  .menu{display:block}
  .navlinks{
-  display:none;position:absolute;top:75px;left:0;
-  width:100%;padding:25px;background:#1a1a2c;
-  flex-direction:column;gap:21px;
+  display:none;position:absolute;top:76px;left:0;
+  width:100%;padding:25px;background:var(--panel);
+  flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--border);
  }
  .navlinks.open{display:flex}
- .hero{min-height:auto;padding:65px 0}
+ .navlinks a{font-size:13px}
+ .hero{padding:65px 0;min-height:auto}
+ .hero h1{font-size:45px}
+ .hero-image img{height:260px}
  .grid{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
  .section{padding:65px 0}
  .section-head h2{font-size:30px}
- .hero-image img{height:260px}
+ .about-grid img{height:250px}
+ .search{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
+  animation:none!important;transition:none!important;
   scroll-behavior:auto!important;
-  transition-duration:.01ms!important;
  }
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- INTRO -->
-<div class="intro" id="intro">
- <div class="intro-logo">NISHU.</div>
- <div style="color:#aaaabd;font-size:11px;letter-spacing:4px;margin-top:12px">DIGITAL EXPERIENCE</div>
- <div class="intro-line"></div>
-</div>
-
+<div id="progress"></div>
 <canvas id="particles"></canvas>
-<div class="background-effects">
- <div class="blob one"></div>
- <div class="blob two"></div>
- <div class="blob three"></div>
- <div class="blob four"></div>
+<div class="blobs">
+ <div class="blob b1"></div>
+ <div class="blob b2"></div>
+ <div class="blob b3"></div>
 </div>
 <div class="grid-bg"></div>
-<div class="mouse-light" id="mouseLight"></div>
-
-<div class="page-cover" id="pageCover"></div>
 
 <header>
  <div class="container nav">
   <a href="#home" class="logo">NISHU<span>.</span></a>
-  <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-  <nav class="navlinks" id="links">
-   <a href="#home">Home</a>
+
+  <nav class="navlinks" id="navlinks">
+   <a href="#home" class="active">Home</a>
    <a href="#about">About</a>
    <a href="#skills">Skills</a>
+   <a href="#services">Services</a>
    <a href="#projects">Projects</a>
    <a href="#journey">Journey</a>
    <a href="#contact">Contact</a>
   </nav>
+
+  <div class="nav-actions">
+   <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+   <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
  </div>
 </header>
 
 <main>
 
 <!-- HOME -->
-<section class="page hero container active" id="home">
- <div class="floating-shape sphere shape1"></div>
- <div class="floating-shape cube shape2"></div>
- <div>
+<section class="hero container" id="home">
+ <div class="reveal">
   <div class="pill">✦ CREATIVE MIND • DIGITAL VISION</div>
+
   <h1>Think Beyond.<br><span class="gradient">Create The Future.</span></h1>
+
   <h2>I'm Nishu Gautam.</h2>
+
   <p>
-   A versatile guy, web designer, front-end developer
-   and technology enthusiast. Exploring digital innovation,
-   creative possibilities and modern technology.
+   A BCA student, aspiring web developer and technology enthusiast.
+   I love exploring modern technology, building creative websites
+   and transforming ideas into digital experiences.
   </p>
+
+  <h3 style="font-size:17px;margin-top:17px">
+   I Explore <span class="typing" id="typing"></span>
+  </h3>
+
   <div class="actions">
    <a href="#projects" class="btn primary">Explore My Work ↗</a>
    <a href="#contact" class="btn">Let's Connect</a>
   </div>
  </div>
- <div class="hero-image">
-  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Advanced computer technology">
+
+ <div class="hero-image reveal">
+  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Technology workspace">
   <div class="image-label">
    <small>MY DIGITAL UNIVERSE</small>
-   <h3>Creativity meets Technology.</h3>
+   <h3>Creativity Meets Technology.</h3>
   </div>
  </div>
 </section>
 
 <!-- ABOUT -->
-<section class="page section" id="about">
-<div class="container">
- <div class="section-head">
-  <small>GET TO KNOW ME</small>
-  <h2>About <span class="gradient">Me</span></h2>
-  <p>A curious mind with a passion for innovation.</p>
- </div>
- <div class="about-grid">
-  <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Creative technology workspace">
-  <div class="about-text">
-   <h3>Building Ideas Into Experiences.</h3>
-   <p>
-    I'm Nishu Gautam, a versatile individual interested in web
-    design, front-end development, AI and digital creativity.
-    I enjoy exploring modern technologies, learning new skills
-    and creating interactive digital experiences.
-    <br><br>
-    I believe in continuous learning, creative thinking
-    and making the most of technology.
-   </p>
-   <div class="tags">
-    <span class="tag">Web Designer</span>
-    <span class="tag">Front-End Developer</span>
-    <span class="tag">AI Explorer</span>
-    <span class="tag">Creative Thinker</span>
+<section class="section" id="about">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>GET TO KNOW ME</small>
+   <h2>About <span class="gradient">Me</span></h2>
+   <p>A curious mind with a passion for technology and innovation.</p>
+  </div>
+
+  <div class="about-grid">
+   <img class="reveal" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Collaborative technology workspace">
+
+   <div class="about-text reveal">
+    <h3>Building Ideas Into Experiences.</h3>
+    <p>
+     I'm Nishu Gautam, currently pursuing BCA.
+     My interests include website development, UI/UX design,
+     artificial intelligence and digital innovation.
+     <br><br>
+     I enjoy learning new technologies, experimenting with
+     creative ideas and developing projects that solve
+     practical problems.
+     <br><br>
+     My goal is to become a skilled developer and keep
+     improving through real-world projects.
+    </p>
+    <div class="tags">
+     <span class="tag">BCA Student</span>
+     <span class="tag">Web Developer</span>
+     <span class="tag">AI Explorer</span>
+     <span class="tag">Tech Enthusiast</span>
+    </div>
    </div>
   </div>
- </div>
 
- <div class="stats">
-  <div class="stat"><h3 class="counter" data-value="25" data-suffix="+">0</h3><p>Demo Project Ideas</p></div>
-  <div class="stat"><h3 class="counter" data-value="10" data-suffix="+">0</h3><p>Technology Areas</p></div>
-  <div class="stat"><h3 class="counter" data-value="500" data-suffix="+">0</h3><p>Demo Learning Hours</p></div>
-  <div class="stat"><h3 class="counter" data-value="100" data-suffix="%">0</h3><p>Creative Mindset</p></div>
+  <div class="stats reveal">
+   <div class="stat"><h3>01</h3><p>Creative Mind</p></div>
+   <div class="stat"><h3>24/7</h3><p>Learning Mindset</p></div>
+   <div class="stat"><h3>∞</h3><p>New Ideas</p></div>
+   <div class="stat"><h3>2026</h3><p>Digital Journey</p></div>
+  </div>
  </div>
- <p class="demo-note">* Illustrative prototype statistics, not verified achievements.</p>
-</div>
 </section>
 
 <!-- SKILLS -->
-<section class="page section" id="skills">
-<div class="container">
- <div class="section-head">
-  <small>MY CREATIVE TOOLKIT</small>
-  <h2>Skills & <span class="gradient">Interests</span></h2>
-  <p>Technologies I explore and continue learning.</p>
+<section class="section" id="skills">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>MY CREATIVE TOOLKIT</small>
+   <h2>Skills & <span class="gradient">Interests</span></h2>
+   <p>My learning areas and technologies.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card reveal"><div class="emoji">🌐</div><h3>HTML & CSS</h3><p>Website structure, responsive layouts and styling.</p></div>
+   <div class="card reveal"><div class="emoji">⚡</div><h3>JavaScript</h3><p>Interactive websites and front-end functionality.</p></div>
+   <div class="card reveal"><div class="emoji">🐍</div><h3>Python</h3><p>Programming fundamentals and problem solving.</p></div>
+   <div class="card reveal"><div class="emoji">🗄️</div><h3>Database</h3><p>SQL, DBMS and data management concepts.</p></div>
+   <div class="card reveal"><div class="emoji">🎨</div><h3>UI / UX Design</h3><p>Modern visual design and user experiences.</p></div>
+   <div class="card reveal"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Exploring AI tools and intelligent applications.</p></div>
+  </div>
+
+  <div style="max-width:700px;margin:45px auto 0" class="reveal">
+   <h3 style="font:700 23px 'Space Grotesk';margin-bottom:25px">My Learning Progress</h3>
+
+   <div class="skill-item">
+    <div class="skill-top"><span>HTML & CSS</span><span>Learning</span></div>
+    <div class="bar"><span data-width="75%"></span></div>
+   </div>
+
+   <div class="skill-item">
+    <div class="skill-top"><span>JavaScript</span><span>Learning</span></div>
+    <div class="bar"><span data-width="55%"></span></div>
+   </div>
+
+   <div class="skill-item">
+    <div class="skill-top"><span>Python</span><span>Learning</span></div>
+    <div class="bar"><span data-width="45%"></span></div>
+   </div>
+
+   <div class="skill-item">
+    <div class="skill-top"><span>UI / UX</span><span>Learning</span></div>
+    <div class="bar"><span data-width="65%"></span></div>
+   </div>
+   <p style="font-size:10px;color:var(--muted)">Illustrative self-assessment. Update percentages as your skills develop.</p>
+  </div>
  </div>
- <div class="grid">
-  <div class="card"><div class="emoji">🌐</div><h3>HTML & CSS</h3><p>Website structure, styling and responsive layouts.</p></div>
-  <div class="card"><div class="emoji">⚡</div><h3>JavaScript</h3><p>Interactive interfaces and front-end functionality.</p></div>
-  <div class="card"><div class="emoji">🎨</div><h3>UI / UX Design</h3><p>Modern visual design and user experiences.</p></div>
-  <div class="card"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Exploring AI tools and intelligent applications.</p></div>
-  <div class="card"><div class="emoji">🧠</div><h3>Problem Solving</h3><p>Creative ideas and logical approaches.</p></div>
-  <div class="card"><div class="emoji">🚀</div><h3>Digital Innovation</h3><p>New technology, experiments and possibilities.</p></div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>WHAT I EXPLORE</small>
+   <h2>Creative <span class="gradient">Services</span></h2>
+   <p>Areas in which I develop and experiment with digital solutions.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card reveal">
+    <div class="service-icon">💻</div>
+    <h3>Website Development</h3>
+    <p>Responsive website interfaces using modern web technologies.</p>
+   </div>
+   <div class="card reveal">
+    <div class="service-icon">🎨</div>
+    <h3>UI / UX Design</h3>
+    <p>Clean layouts, creative designs and user-friendly experiences.</p>
+   </div>
+   <div class="card reveal">
+    <div class="service-icon">🤖</div>
+    <h3>AI Experiments</h3>
+    <p>Exploring AI-powered ideas and intelligent digital tools.</p>
+   </div>
+  </div>
  </div>
-</div>
 </section>
 
 <!-- PROJECTS -->
-<section class="page section" id="projects">
-<div class="container">
- <div class="section-head">
-  <small>MY EXPERIMENTAL WORKSPACE</small>
-  <h2>Featured <span class="gradient">Projects</span></h2>
-  <p>Creative demonstration concepts and prototype ideas.</p>
+<section class="section" id="projects">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>MY EXPERIMENTAL WORKSPACE</small>
+   <h2>Featured <span class="gradient">Projects</span></h2>
+   <p>Creative concepts, website prototypes and digital experiments.</p>
+  </div>
+
+  <div class="project-tools reveal">
+   <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="web">Web Design</button>
+    <button class="filter" data-filter="ai">AI & Tech</button>
+    <button class="filter" data-filter="creative">Creative</button>
+   </div>
+   <input class="search" id="projectSearch" placeholder="Search projects..." aria-label="Search projects">
+  </div>
+
+  <div class="grid" id="projectGrid">
+
+   <article class="project reveal" data-category="ai" data-name="nexus ai">
+    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85" alt="AI concept">
+    <div class="project-content">
+     <span class="demo-label">CONCEPT</span>
+     <h3>NEXUS AI</h3>
+     <p>Futuristic AI assistant dashboard concept.</p>
+     <button onclick="showProject(0)">Explore Details ↗</button>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="web" data-name="smartbill pro">
+    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=85" alt="Billing dashboard">
+    <div class="project-content">
+     <span class="demo-label">PROJECT CONCEPT</span>
+     <h3>SMARTBILL PRO</h3>
+     <p>Billing, invoice and business management application concept.</p>
+     <button onclick="showProject(1)">Explore Details ↗</button>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="web" data-name="sondaria">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Event decoration">
+    <div class="project-content">
+     <span class="demo-label">WEB PROJECT</span>
+     <h3>SONDARIA</h3>
+     <p>Celebration, birthday and event decoration website.</p>
+     <button onclick="showProject(2)">Explore Details ↗</button>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="ai" data-name="connecto">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Communication technology">
+    <div class="project-content">
+     <span class="demo-label">CONCEPT</span>
+     <h3>CONNECTO</h3>
+     <p>Random text and video communication platform concept.</p>
+     <button onclick="showProject(3)">Explore Details ↗</button>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="creative" data-name="intellix media">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="Digital agency">
+    <div class="project-content">
+     <span class="demo-label">BRAND CONCEPT</span>
+     <h3>INTELLIX MEDIA</h3>
+     <p>Creative digital agency and branding experience.</p>
+     <button onclick="showProject(4)">Explore Details ↗</button>
+    </div>
+   </article>
+
+   <article class="project reveal" data-category="creative" data-name="neon universe">
+    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=85" alt="Digital futuristic visuals">
+    <div class="project-content">
+     <span class="demo-label">EXPERIMENT</span>
+     <h3>NEON UNIVERSE</h3>
+     <p>Experimental digital visual and interactive design.</p>
+     <button onclick="showProject(5)">Explore Details ↗</button>
+    </div>
+   </article>
+
+  </div>
+  <p id="noProjects" style="display:none;text-align:center;color:var(--muted);padding:25px">No matching projects found.</p>
  </div>
- <div class="filters">
-  <button class="filter active" data-filter="all">All Projects</button>
-  <button class="filter" data-filter="web">Web Design</button>
-  <button class="filter" data-filter="ai">AI & Tech</button>
-  <button class="filter" data-filter="creative">Creative</button>
- </div>
- <div class="grid">
-
-  <article class="project" data-category="ai">
-   <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85" alt="AI robot">
-   <div class="project-content">
-    <span class="demo-label">DEMO CONCEPT</span>
-    <h3>NEXUS AI</h3><p>Futuristic AI assistant dashboard.</p>
-    <button onclick="showProject(0)">Explore Details ↗</button>
-   </div>
-  </article>
-
-  <article class="project" data-category="web">
-   <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85" alt="Analytics dashboard">
-   <div class="project-content">
-    <span class="demo-label">DEMO CONCEPT</span>
-    <h3>QUANTUM DASHBOARD</h3><p>Modern analytics and visualization.</p>
-    <button onclick="showProject(1)">Explore Details ↗</button>
-   </div>
-  </article>
-
-  <article class="project" data-category="ai">
-   <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=85" alt="Cybersecurity concept">
-   <div class="project-content">
-    <span class="demo-label">DEMO CONCEPT</span>
-    <h3>CYBER SHIELD</h3><p>Cybersecurity interface concept.</p>
-    <button onclick="showProject(2)">Explore Details ↗</button>
-   </div>
-  </article>
-
-  <article class="project" data-category="web">
-   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85" alt="Developer workspace">
-   <div class="project-content">
-    <span class="demo-label">DEMO CONCEPT</span>
-    <h3>DEVSPACE</h3><p>Developer portfolio design concept.</p>
-    <button onclick="showProject(3)">Explore Details ↗</button>
-   </div>
-  </article>
-
-  <article class="project" data-category="creative">
-   <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=85" alt="Digital futuristic visuals">
-   <div class="project-content">
-    <span class="demo-label">DEMO CONCEPT</span>
-    <h3>NEON UNIVERSE</h3><p>Experimental digital visual design.</p>
-    <button onclick="showProject(4)">Explore Details ↗</button>
-   </div>
-  </article>
-
-  <article class="project" data-category="creative">
-   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Digital creative work">
-   <div class="project-content">
-    <span class="demo-label">DEMO CONCEPT</span>
-    <h3>DIGITAL STUDIO</h3><p>Creative digital agency concept.</p>
-    <button onclick="showProject(5)">Explore Details ↗</button>
-   </div>
-  </article>
-
- </div>
-</div>
 </section>
 
 <!-- JOURNEY -->
-<section class="page section" id="journey">
-<div class="container">
- <div class="section-head">
-  <small>CONTINUOUS GROWTH</small>
-  <h2>My <span class="gradient">Journey</span></h2>
-  <p>Learning, creating and discovering new possibilities.</p>
+<section class="section" id="journey">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>MY GROWTH STORY</small>
+   <h2>My <span class="gradient">Journey</span></h2>
+   <p>Learning, experimenting and moving forward.</p>
+  </div>
+
+  <div class="timeline">
+   <div class="timeline-card reveal">
+    <small>EDUCATION</small>
+    <h3>Bachelor of Computer Applications</h3>
+    <p>Exploring computer science, programming, databases and software development.</p>
+   </div>
+   <div class="timeline-card reveal">
+    <small>WEB DEVELOPMENT</small>
+    <h3>Building Digital Experiences</h3>
+    <p>Practising HTML, CSS, JavaScript and responsive web development.</p>
+   </div>
+   <div class="timeline-card reveal">
+    <small>PROJECT DEVELOPMENT</small>
+    <h3>Creating Projects</h3>
+    <p>Experimenting with billing systems, websites, dashboards and digital products.</p>
+   </div>
+   <div class="timeline-card reveal">
+    <small>FUTURE GOAL</small>
+    <h3>Becoming a Professional Developer</h3>
+    <p>Improving technical knowledge and building practical software solutions.</p>
+   </div>
+  </div>
  </div>
- <div class="timeline">
-  <div class="timeline-card">
-   <small>FOUNDATION</small>
-   <h3>Discovering Technology</h3>
-   <p>Building an understanding of computers, technology and digital tools.</p>
-  </div>
-  <div class="timeline-card">
-   <small>WEB DEVELOPMENT</small>
-   <h3>Exploring the Web</h3>
-   <p>Learning website development, HTML, CSS and JavaScript.</p>
-  </div>
-  <div class="timeline-card">
-   <small>AI & INNOVATION</small>
-   <h3>Exploring New Possibilities</h3>
-   <p>Experimenting with artificial intelligence and emerging tools.</p>
-  </div>
- </div>
-</div>
 </section>
 
 <!-- CONTACT -->
-<section class="page section" id="contact">
-<div class="container">
- <div class="section-head">
-  <small>LET'S CONNECT</small>
-  <h2>Get In <span class="gradient">Touch</span></h2>
-  <p>Ideas, projects and creative collaborations.</p>
- </div>
- <div class="contact-box">
-  <h3>Let's Build Something Amazing.</h3>
-  <p>Have an idea, opportunity or interesting project?<br>Let's connect and create something meaningful.</p>
-  <a class="email" href="mailto:Ytnishugautam123@gmail.com">Ytnishugautam123@gmail.com</a>
-  <div class="actions" style="justify-content:center">
-   <a class="btn primary" href="mailto:Ytnishugautam123@gmail.com?subject=Project%20Enquiry">Send Email ↗</a>
-   <a class="btn" href="https://github.com/web-nishugautam1" target="_blank" rel="noopener">GitHub ↗</a>
+<section class="section" id="contact">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>LET'S CONNECT</small>
+   <h2>Get In <span class="gradient">Touch</span></h2>
+   <p>Ideas, opportunities and creative collaborations.</p>
+  </div>
+
+  <div class="contact-box reveal">
+   <h3>Let's Build Something Amazing.</h3>
+   <p>Have an idea, opportunity or interesting project?<br>Let's connect and create something meaningful.</p>
+
+   <a class="email" id="emailText" href="mailto:Ytnishugautam123@gmail.com">
+    Ytnishugautam123@gmail.com
+   </a>
+
+   <div class="actions" style="justify-content:center">
+    <a class="btn primary" href="mailto:Ytnishugautam123@gmail.com?subject=Project%20Enquiry">Send Email ↗</a>
+    <button class="btn" id="copyEmail">Copy Email 📋</button>
+   </div>
+
+   <div class="socials">
+    <a href="https://github.com/web-nishugautam1" target="_blank" rel="noopener">GitHub ↗</a>
+   </div>
   </div>
  </div>
-</div>
 </section>
 
 </main>
 
 <footer>
+ <h3 style="font:800 23px 'Space Grotesk';color:var(--white)">NISHU<span style="color:var(--purple)">.</span></h3>
  Designed & Developed by <span>Nishu Gautam</span><br>
- © 2026 Nishu Gautam. All Rights Reserved.<br>
+ © <span id="year">2026</span> Nishu Gautam. All Rights Reserved.<br>
  Creative Mind • Digital Vision • Future Technology
 </footer>
 
@@ -643,239 +735,295 @@ footer span{color:#bca8ff}
  <div class="modal-box">
   <button class="close" onclick="closeModal()">✕</button>
   <img id="modalImg" src="" alt="Project preview">
-  <span class="demo-label">DEMO / CONCEPT PROJECT</span>
+  <span class="demo-label">PROJECT INFORMATION</span>
   <h2 id="modalTitle"></h2>
   <p id="modalText"></p>
   <br>
-  <a class="btn primary" href="mailto:Ytnishugautam123@gmail.com?subject=Project%20Enquiry">Discuss an Idea ↗</a>
+  <a class="btn primary" href="mailto:Ytnishugautam123@gmail.com?subject=Project%20Enquiry">Discuss This Idea ↗</a>
  </div>
 </div>
 
+<button id="topBtn" aria-label="Back to top">↑</button>
+
 <script>
-/* INTRO */
-const intro=document.getElementById("intro");
-window.addEventListener("load",()=>{
- setTimeout(()=>intro.classList.add("done"),1500);
+/* MOBILE NAV */
+const menuBtn=document.getElementById("menuBtn");
+const navlinks=document.getElementById("navlinks");
+
+menuBtn.addEventListener("click",()=>{
+ navlinks.classList.toggle("open");
+ menuBtn.textContent=navlinks.classList.contains("open")?"✕":"☰";
 });
+
+document.querySelectorAll(".navlinks a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  navlinks.classList.remove("open");
+  menuBtn.textContent="☰";
+ });
+});
+
+/* THEME SWITCH */
+const themeBtn=document.getElementById("themeBtn");
+
+if(localStorage.getItem("nishu-theme")==="light"){
+ document.body.classList.add("light");
+ themeBtn.textContent="🌙";
+}
+
+themeBtn.addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ themeBtn.textContent=light?"🌙":"☀️";
+ localStorage.setItem("nishu-theme",light?"light":"dark");
+});
+
+/* TYPING ANIMATION */
+const words=["Web Development.","Artificial Intelligence.","Creative Design.","Digital Innovation."];
+let wordIndex=0,charIndex=0,deleting=false;
+const typing=document.getElementById("typing");
+
+function typeEffect(){
+ const word=words[wordIndex];
+ typing.textContent=word.substring(0,charIndex);
+
+ if(!deleting){
+  charIndex++;
+  if(charIndex>word.length){
+   deleting=true;
+   setTimeout(typeEffect,1000);
+   return;
+  }
+ }else{
+  charIndex--;
+  if(charIndex<0){
+   deleting=false;
+   wordIndex=(wordIndex+1)%words.length;
+   charIndex=0;
+  }
+ }
+ setTimeout(typeEffect,deleting?45:85);
+}
+typeEffect();
+
+/* SCROLL PROGRESS + TOP BUTTON */
+const progress=document.getElementById("progress");
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?window.scrollY/max*100:0)+"%";
+ topBtn.classList.toggle("show",window.scrollY>450);
+});
+
+topBtn.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ACTIVE NAVIGATION */
+const sections=document.querySelectorAll("main section[id]");
+const navItems=document.querySelectorAll(".navlinks a");
+
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   navItems.forEach(a=>{
+    a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id);
+   });
+  }
+ });
+},{rootMargin:"-35% 0px -55% 0px"});
+
+sections.forEach(s=>sectionObserver.observe(s));
+
+/* SCROLL REVEAL */
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* SKILL BAR ANIMATION */
+const skillObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.querySelectorAll(".bar span").forEach(bar=>{
+    bar.style.width=bar.dataset.width;
+   });
+   skillObserver.unobserve(entry.target);
+  }
+ });
+
+},{threshold:.2});
+
+document.querySelectorAll("#skills .reveal").forEach(el=>{
+ if(el.querySelector(".bar"))skillObserver.observe(el);
+});
+
+/* PROJECT FILTER */
+const filters=document.querySelectorAll(".filter");
+const projects=document.querySelectorAll(".project");
+const search=document.getElementById("projectSearch");
+const noProjects=document.getElementById("noProjects");
+
+let selectedFilter="all";
+
+function filterProjects(){
+ let visible=0;
+ const query=search.value.toLowerCase().trim();
+
+ projects.forEach(card=>{
+  const category=card.dataset.category;
+  const name=card.dataset.name;
+  const matchesCategory=selectedFilter==="all"||category===selectedFilter;
+  const matchesSearch=name.includes(query)||card.textContent.toLowerCase().includes(query);
+  const show=matchesCategory&&matchesSearch;
+
+  card.classList.toggle("hide",!show);
+  if(show)visible++;
+ });
+ noProjects.style.display=visible?"none":"block";
+}
+
+filters.forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  filters.forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  selectedFilter=btn.dataset.filter;
+  filterProjects();
+ });
+});
+
+search.addEventListener("input",filterProjects);
+
+/* PROJECT DETAILS */
+const descriptions=[
+ ["NEXUS AI","An experimental AI assistant dashboard concept featuring an intelligent workspace and futuristic interface."],
+ ["SMARTBILL PRO","A billing and invoice management application concept focused on business records, customer information and invoice generation."],
+ ["SONDARIA","A celebration and event decoration website concept designed to showcase birthday and anniversary experiences."],
+ ["CONNECTO","A communication platform concept exploring random text and video interaction."],
+ ["INTELLIX MEDIA","A digital agency and creative branding concept focused on modern web presence."],
+ ["NEON UNIVERSE","An experimental digital visual experience inspired by futuristic graphics and creative technology."]
+];
+
+function showProject(index){
+ const card=document.querySelectorAll(".project")[index];
+ if(!card)return;
+
+ document.getElementById("modalTitle").textContent=descriptions[index][0];
+ document.getElementById("modalText").textContent=descriptions[index][1];
+ document.getElementById("modalImg").src=card.querySelector("img").src;
+
+ document.getElementById("modal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+ document.body.style.overflow="";
+}
+
+function outsideClose(e){
+ if(e.target.id==="modal")closeModal();
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+/* COPY EMAIL */
+document.getElementById("copyEmail").addEventListener("click",async()=>{
+ const email="Ytnishugautam123@gmail.com";
+ const btn=document.getElementById("copyEmail");
+
+ try{
+  await navigator.clipboard.writeText(email);
+  btn.textContent="Copied ✓";
+ }catch(error){
+  btn.textContent="Copy unavailable";
+ }
+
+ setTimeout(()=>btn.textContent="Copy Email 📋",2000);
+});
+
+/* DYNAMIC YEAR */
+document.getElementById("year").textContent=new Date().getFullYear();
 
 /* PARTICLE NETWORK */
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
 let particles=[];
-let width,height;
-const mobile=window.matchMedia("(max-width:600px)").matches;
-const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const particleCount=reduced?0:(mobile?28:65);
+let width=0,height=0;
+
+const mobile=matchMedia("(max-width:600px)").matches;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const particleCount=reduced?0:(mobile?22:55);
 
 function resizeCanvas(){
- width=canvas.width=window.innerWidth;
- height=canvas.height=window.innerHeight;
+ width=canvas.width=innerWidth;
+ height=canvas.height=innerHeight;
 }
-function makeParticles(){
+
+function createParticles(){
  particles=Array.from({length:particleCount},()=>({
   x:Math.random()*width,
   y:Math.random()*height,
   vx:(Math.random()-.5)*.35,
   vy:(Math.random()-.5)*.35,
-  r:Math.random()*2+1
+  r:Math.random()*1.7+1
  }));
 }
-function animateParticles(){
+
+function animate(){
  ctx.clearRect(0,0,width,height);
+
  particles.forEach((p,i)=>{
-  p.x+=p.vx;p.y+=p.vy;
+  p.x+=p.vx;
+  p.y+=p.vy;
+
   if(p.x<0||p.x>width)p.vx*=-1;
   if(p.y<0||p.y>height)p.vy*=-1;
+
   ctx.beginPath();
   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  ctx.fillStyle="rgba(160,185,255,.65)";
+  ctx.fillStyle="rgba(160,185,255,.6)";
   ctx.fill();
 
   for(let j=i+1;j<particles.length;j++){
-   let q=particles[j];
-   let dx=p.x-q.x,dy=p.y-q.y;
-   let distance=Math.sqrt(dx*dx+dy*dy);
-   if(distance<115){
+   const q=particles[j];
+   const dx=p.x-q.x,dy=p.y-q.y;
+   const distance=Math.hypot(dx,dy);
+
+   if(distance<110){
     ctx.beginPath();
     ctx.moveTo(p.x,p.y);
     ctx.lineTo(q.x,q.y);
-    ctx.strokeStyle="rgba(145,135,220,"+(1-distance/115)*.18+")";
-    ctx.lineWidth=.7;
+    ctx.strokeStyle=`rgba(145,135,220,${(1-distance/110)*.17})`;
     ctx.stroke();
    }
   }
  });
- if(!reduced)requestAnimationFrame(animateParticles);
+
+ if(!reduced)requestAnimationFrame(animate);
 }
+
 resizeCanvas();
-makeParticles();
-if(!reduced)animateParticles();
+createParticles();
+if(!reduced)animate();
+
+let resizeTimer;
 window.addEventListener("resize",()=>{
- resizeCanvas();makeParticles();
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{
+  resizeCanvas();
+  createParticles();
+ },150);
 });
-
-/* MOUSE LIGHT */
-const light=document.getElementById("mouseLight");
-if(!mobile){
- window.addEventListener("mousemove",e=>{
-  light.style.left=e.clientX+"px";
-  light.style.top=e.clientY+"px";
- });
-}
-
-/* PAGE NAVIGATION */
-const pages=document.querySelectorAll(".page");
-const navlinks=document.querySelectorAll(".navlinks a");
-const nav=document.getElementById("links");
-const menu=document.getElementById("menu");
-const cover=document.getElementById("pageCover");
-
-let currentPage="home";
-let transitionTimer;
-
-function openPage(id,push=true){
- const target=document.getElementById(id);
- if(!target||!target.classList.contains("page"))return;
- if(id===currentPage)return;
-
- clearTimeout(transitionTimer);
-
- if(!reduced){
-  cover.classList.remove("play");
-  void cover.offsetWidth;
-  cover.classList.add("play");
- }
-
- pages.forEach(p=>p.classList.remove("active"));
- target.classList.add("active");
- currentPage=id;
-
- navlinks.forEach(a=>{
-  a.classList.toggle("active",a.hash==="#"+id);
- });
-
- nav.classList.remove("open");
- menu.textContent="☰";
-
- window.scrollTo({top:0,behavior:"instant"});
-
- if(push)history.pushState({page:id},"","#"+id);
-}
-
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
- a.addEventListener("click",e=>{
-  const id=a.hash.slice(1);
-  if(document.getElementById(id)?.classList.contains("page")){
-   e.preventDefault();
-   openPage(id);
-  }
- });
-});
-
-menu.addEventListener("click",()=>{
- nav.classList.toggle("open");
- menu.textContent=nav.classList.contains("open")?"✕":"☰";
-});
-
-window.addEventListener("popstate",()=>{
- const id=location.hash.slice(1)||"home";
- if(id===currentPage)return;
- pages.forEach(p=>p.classList.remove("active"));
- const target=document.getElementById(id);
- if(target&&target.classList.contains("page")){
-  target.classList.add("active");
-  currentPage=id;
-  navlinks.forEach(a=>a.classList.toggle("active",a.hash==="#"+id));
- }
- window.scrollTo(0,0);
-});
-
-const initial=location.hash.slice(1)||"home";
-const initialTarget=document.getElementById(initial);
-pages.forEach(p=>p.classList.remove("active"));
-const startingPage=initialTarget?.classList.contains("page")?initialTarget:document.getElementById("home");
-startingPage.classList.add("active");
-currentPage=startingPage.id;
-navlinks.forEach(a=>a.classList.toggle("active",a.hash==="#"+currentPage));
-
-/* ANIMATED STATS */
-const counters=document.querySelectorAll(".counter");
-const observed=new WeakSet();
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting&&!observed.has(entry.target)){
-   observed.add(entry.target);
-   const el=entry.target;
-   const target=Number(el.dataset.value);
-   const suffix=el.dataset.suffix||"";
-   const start=performance.now();
-   function update(now){
-    const progress=Math.min((now-start)/1200,1);
-    const eased=1-Math.pow(1-progress,3);
-    el.textContent=Math.floor(target*eased)+suffix;
-    if(progress<1)requestAnimationFrame(update);
-   }
-   requestAnimationFrame(update);
-  }
- });
-});
-counters.forEach(c=>observer.observe(c));
-
-/* PROJECT FILTER */
-document.querySelectorAll(".filter").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  document.querySelectorAll(".project").forEach(card=>{
-   card.classList.toggle("hide",
-    btn.dataset.filter!=="all"&&card.dataset.category!==btn.dataset.filter);
-  });
- });
-});
-
-/* PROJECT DETAILS */
-const descriptions=[
- ["NEXUS AI","An experimental AI assistant dashboard concept with futuristic visual elements and an intelligent digital workspace."],
- ["QUANTUM DASHBOARD","A sample analytics dashboard concept exploring data visualization and modern interfaces."],
- ["CYBER SHIELD","A cybersecurity monitoring interface concept featuring security-themed visuals."],
- ["DEVSPACE","A developer portfolio design concept focused on responsive web experiences."],
- ["NEON UNIVERSE","An experimental visual design concept inspired by digital worlds."],
- ["DIGITAL STUDIO","A creative agency website concept focused on branding and digital presentation."]
-];
-
-function showProject(i){
- const card=document.querySelectorAll(".project")[i];
- document.getElementById("modalTitle").textContent=descriptions[i][0];
- document.getElementById("modalText").textContent=descriptions[i][1];
- document.getElementById("modalImg").src=card.querySelector("img").src;
- document.getElementById("modal").classList.add("show");
- document.body.style.overflow="hidden";
-}
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
- document.body.style.overflow="";
-}
-function outsideClose(e){
- if(e.target.id==="modal")closeModal();
-}
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
-});
-
-/* 3D TILT ON DESKTOP */
-if(!mobile&&!reduced){
- document.querySelectorAll(".project").forEach(card=>{
-  card.addEventListener("mousemove",e=>{
-   const rect=card.getBoundingClientRect();
-   const x=(e.clientX-rect.left)/rect.width-.5;
-   const y=(e.clientY-rect.top)/rect.height-.5;
-   card.style.transform=`perspective(700px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateY(-5px)`;
-  });
-  card.addEventListener("mouseleave",()=>{
-   card.style.transform="";
-  });
- });
-}
 </script>
+
 </body>
 </html>
