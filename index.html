@@ -1,1029 +1,1545 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10101d">
-<meta name="description" content="Nishu Gautam - BCA student, web developer, technology enthusiast and creative digital explorer.">
-<meta property="og:title" content="Nishu Gautam | Digital Universe">
-<meta property="og:description" content="Explore my digital world, skills, projects and creative journey.">
-<title>Nishu Gautam | Digital Universe</title>
+<meta name="theme-color" content="#0b0c14">
+<meta name="description" content="Nishu Gautam — BCA Student, Web Developer, and AI Explorer building modern digital experiences.">
+<meta property="og:title" content="Nishu Gautam | Developer & AI Explorer">
+<meta property="og:description" content="Explore interactive AI tools, web engineering projects, and digital experiments by Nishu Gautam.">
+<title>Nishu Gautam | Developer & AI Explorer</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#10101d;
- --panel:#191a2c;
- --panel2:#22243a;
- --purple:#9875f5;
- --blue:#52b8f5;
- --teal:#50d6b2;
- --orange:#ffab67;
- --white:#fff;
- --muted:#a6a6ba;
- --border:#ffffff19;
- --header:#10101ded;
+  --bg:#0b0c14;
+  --bg-elevated:#121422;
+  --panel:#161828;
+  --panel2:#1e2136;
+  --purple:#8b5cf6;
+  --purple-soft:rgba(139,92,246,.14);
+  --blue:#38bdf8;
+  --teal:#2dd4bf;
+  --orange:#fb923c;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:rgba(255,255,255,.09);
+  --border-hover:rgba(139,92,246,.45);
+  --header:rgba(11,12,20,.82);
+  --shadow:0 20px 50px rgba(0,0,0,.45);
+  --radius:16px;
 }
+
 body.light{
- --bg:#f4f5fb;
- --panel:#fff;
- --panel2:#e9ebf6;
- --white:#191a2c;
- --muted:#62677c;
- --border:#20204020;
- --header:#f4f5fbed;
+  --bg:#f8fafc;
+  --bg-elevated:#ffffff;
+  --panel:#ffffff;
+  --panel2:#f1f5f9;
+  --purple:#7c3aed;
+  --purple-soft:rgba(124,58,237,.09);
+  --blue:#0284c7;
+  --teal:#0d9488;
+  --orange:#ea580c;
+  --text:#0f172a;
+  --muted:#475569;
+  --border:rgba(15,23,42,.1);
+  --border-hover:rgba(124,58,237,.45);
+  --header:rgba(248,250,252,.85);
+  --shadow:0 16px 40px rgba(15,23,42,.08);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{
- background:var(--bg);color:var(--white);
- font-family:Inter,sans-serif;
- overflow-x:hidden;transition:background .3s,color .3s;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  transition:background .3s ease,color .3s ease;
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--panel2);border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--purple)}
+
 a{text-decoration:none;color:inherit}
-button,input{font:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 img{max-width:100%;display:block}
-.container{width:min(1150px,90%);margin:auto}
+.container{width:min(1180px,92%);margin:auto}
+
 .gradient{
- background:linear-gradient(100deg,#a78bfa,#52b8f5,#50d6b2,#ffab67);
- -webkit-background-clip:text;color:transparent;
- background-size:200%;
- animation:flow 6s linear infinite;
+  background:linear-gradient(110deg,#a78bfa,#38bdf8,#2dd4bf,#fb923c);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  background-size:220% auto;
+  animation:flow 7s linear infinite;
 }
-@keyframes flow{to{background-position:200% center}}
+@keyframes flow{to{background-position:220% center}}
 
 /* PROGRESS BAR */
 #progress{
- position:fixed;top:0;left:0;height:3px;width:0;
- background:linear-gradient(90deg,var(--purple),var(--blue),var(--teal));
- z-index:1001;
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--purple),var(--blue),var(--teal));
+  z-index:1001;
 }
 
-/* BACKGROUND */
-#particles{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:-3;pointer-events:none;
-}
+/* AMBIENT BACKGROUND */
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
 .blobs{position:fixed;inset:0;overflow:hidden;z-index:-2;pointer-events:none}
 .blob{
- position:absolute;width:350px;height:350px;border-radius:50%;
- filter:blur(110px);opacity:.17;animation:float 15s infinite alternate;
+  position:absolute;width:420px;height:420px;border-radius:50%;
+  filter:blur(130px);opacity:.15;animation:float 16s infinite alternate ease-in-out;
 }
-.b1{background:#8659f5;top:-180px;left:-100px}
-.b2{background:#168fe5;right:-150px;top:30%}
-.b3{background:#20b99c;bottom:-180px;left:35%}
-@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+.b1{background:#8b5cf6;top:-160px;left:-120px}
+.b2{background:#0ea5e9;right:-160px;top:25%}
+.b3{background:#14b8a6;bottom:-180px;left:35%}
+@keyframes float{to{transform:translate(90px,70px) scale(1.2)}}
 .grid-bg{
- position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:linear-gradient(#ffffff06 1px,transparent 1px),
- linear-gradient(90deg,#ffffff06 1px,transparent 1px);
- background-size:55px 55px;
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
 }
 body.light .grid-bg{
- background-image:linear-gradient(#00000008 1px,transparent 1px),
- linear-gradient(90deg,#00000008 1px,transparent 1px);
+  background-image:linear-gradient(rgba(15,23,42,.04) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(15,23,42,.04) 1px,transparent 1px);
 }
 
 /* HEADER */
 header{
- position:sticky;top:0;z-index:100;
- background:var(--header);backdrop-filter:blur(20px);
- border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  background:var(--header);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
 }
 .nav{
- height:76px;display:flex;align-items:center;
- justify-content:space-between;
+  height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
-.logo{font:800 26px "Space Grotesk";letter-spacing:-1px}
+.logo{
+  font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.8px;
+  display:flex;align-items:center;gap:8px;
+}
 .logo span{color:var(--purple)}
-.navlinks{display:flex;align-items:center;gap:23px}
+.navlinks{display:flex;align-items:center;gap:22px}
 .navlinks a{
- font-size:12px;color:var(--muted);transition:.3s;
+  font-size:13px;font-weight:500;color:var(--muted);transition:.25s;position:relative;
 }
-.navlinks a:hover,.navlinks a.active{color:var(--blue)}
-.nav-actions{display:flex;gap:10px;align-items:center}
+.navlinks a:hover,.navlinks a.active{color:var(--text)}
+.navlinks a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:99px;
+}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.cmd-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--muted);border-radius:10px;padding:8px 12px;font-size:12px;
+  transition:.25s;
+}
+.cmd-btn:hover{border-color:var(--purple);color:var(--text)}
+.kbd{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  background:var(--panel2);padding:2px 6px;border-radius:5px;border:1px solid var(--border);
+}
 .icon-btn,.menu{
- border:1px solid var(--border);background:var(--panel);
- color:var(--white);border-radius:9px;padding:10px 12px;
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--text);border-radius:10px;width:38px;height:38px;
+  display:grid;place-items:center;transition:.25s;
 }
+.icon-btn:hover,.menu:hover{border-color:var(--purple);transform:translateY(-1px)}
 .menu{display:none}
 
 /* HERO */
 .hero{
- min-height:680px;display:grid;
- grid-template-columns:1.1fr .9fr;
- gap:50px;align-items:center;padding:75px 0;
+  min-height:calc(100vh - 74px);
+  display:grid;grid-template-columns:1.12fr .88fr;
+  gap:48px;align-items:center;padding:56px 0 72px;
 }
-.pill{
- display:inline-block;padding:10px 15px;
- border-radius:30px;background:#9875f51c;
- border:1px solid #9875f555;color:#bba8ff;
- font-size:10px;letter-spacing:1.5px;margin-bottom:25px;
+.status-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:99px;
+  background:var(--purple-soft);border:1px solid rgba(139,92,246,.32);
+  color:var(--text);font-size:12px;font-weight:500;margin-bottom:22px;
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 0 0 rgba(45,212,191,.7);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  70%{box-shadow:0 0 0 8px rgba(45,212,191,0)}
+  100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}
 }
 .hero h1{
- font:700 clamp(42px,6vw,75px)/1.1 "Space Grotesk";
- letter-spacing:-3px;margin-bottom:20px;
+  font:700 clamp(40px,5.5vw,68px)/1.06 'Space Grotesk',sans-serif;
+  letter-spacing:-2.2px;margin-bottom:18px;
 }
-.hero h2{font-size:20px;margin-bottom:15px}
-.hero p{color:var(--muted);font-size:14px;line-height:1.9}
-.typing{color:var(--teal)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-sub{
+  font-size:18px;font-weight:500;color:var(--text);margin-bottom:14px;
+}
+.typing{color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:16px}
+.cursor{display:inline-block;width:2px;height:18px;background:var(--teal);margin-left:3px;vertical-align:middle;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);font-size:15px;line-height:1.8;max-width:560px}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{
- display:inline-flex;align-items:center;justify-content:center;
- gap:8px;padding:13px 21px;border-radius:9px;
- border:1px solid var(--border);font-size:12px;font-weight:700;
- transition:.3s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:11px;
+  border:1px solid var(--border);background:var(--panel);
+  font-size:13px;font-weight:600;transition:.25s;
 }
 .btn.primary{
- background:linear-gradient(110deg,#8663e9,#478fe9);
- border:0;color:white;
+  background:linear-gradient(115deg,#7c3aed,#2563eb);
+  border:0;color:#fff;box-shadow:0 8px 25px rgba(124,58,237,.32);
 }
-.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #7754db40}
-.hero-image{position:relative}
-.hero-image img{
- width:100%;height:390px;object-fit:cover;
- border-radius:22px;border:1px solid var(--border);
- box-shadow:0 25px 70px #0007;
-}
-.image-label{
- position:absolute;bottom:16px;left:16px;right:16px;
- padding:17px;background:#10101de8;
- border:1px solid #ffffff25;border-radius:12px;
-}
-.image-label small{color:var(--teal);letter-spacing:2px}
-.image-label h3{margin-top:7px;font-size:16px}
+.btn:hover{transform:translateY(-3px);border-color:var(--border-hover);box-shadow:0 12px 28px rgba(139,92,246,.22)}
 
-/* SECTION */
-.section{padding:85px 0}
-.section-head{text-align:center;margin-bottom:45px}
-.section-head small{color:var(--teal);letter-spacing:2px;font-size:11px}
-.section-head h2{font:700 38px "Space Grotesk";margin:13px 0}
-.section-head p{color:var(--muted);font-size:13px;line-height:1.8}
+/* HERO INTERACTIVE TERMINAL CARD */
+.hero-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+}
+.terminal-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 18px;background:var(--panel2);border-bottom:1px solid var(--border);
+}
+.dots{display:flex;gap:7px}
+.dots span{width:11px;height:11px;border-radius:50%}
+.dots span:nth-child(1){background:#ef4444}
+.dots span:nth-child(2){background:#f59e0b}
+.dots span:nth-child(3){background:#10b981}
+.terminal-title{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.terminal-body{padding:22px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85}
+.code-line{margin-bottom:4px}
+.c-purple{color:#c084fc}
+.c-blue{color:#38bdf8}
+.c-teal{color:#2dd4bf}
+.c-orange{color:#fb923c}
+.c-muted{color:var(--muted)}
+.hero-mini-ai{
+  margin-top:16px;padding:14px;border-radius:12px;
+  background:var(--bg);border:1px solid var(--border);
+}
+.hero-mini-ai small{display:block;color:var(--teal);font-size:11px;margin-bottom:6px}
+.hero-mini-ai p{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--muted);line-height:1.6}
 
-/* COMMON GRID */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{
- background:linear-gradient(145deg,var(--panel2),var(--panel));
- border:1px solid var(--border);border-radius:15px;
- padding:26px;transition:.3s;
+/* SECTIONS */
+.section{padding:88px 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 48px}
+.eyebrow{
+  display:inline-block;font-family:'JetBrains Mono',monospace;
+  color:var(--teal);letter-spacing:1.8px;font-size:11px;text-transform:uppercase;
 }
-.card:hover{
- transform:translateY(-7px);
- border-color:var(--purple);
- box-shadow:0 15px 35px #0003;
-}
-.emoji{font-size:32px;margin-bottom:16px}
-.card h3{font-size:16px;margin-bottom:10px}
-.card p{color:var(--muted);font-size:12px;line-height:1.8}
+.section-head h2{font:700 clamp(30px,4vw,42px)/1.15 'Space Grotesk',sans-serif;margin:10px 0 12px;letter-spacing:-1px}
+.section-head p{color:var(--muted);font-size:14.5px}
 
-/* ABOUT */
-.about-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:38px;align-items:center;
+/* BENTO ABOUT */
+.bento{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.bento-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);padding:30px;transition:.3s;
 }
-.about-grid img{
- height:340px;width:100%;object-fit:cover;
- border-radius:17px;
-}
-.about-text h3{font:700 28px "Space Grotesk";margin-bottom:17px}
-.about-text p{color:var(--muted);font-size:13px;line-height:2}
-.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.bento-card:hover{border-color:var(--border-hover)}
+.bento-card h3{font:700 24px 'Space Grotesk',sans-serif;margin-bottom:14px}
+.bento-card p{color:var(--muted);font-size:14px;line-height:1.85;margin-bottom:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .tag{
- background:#9875f51c;color:#bba8ff;
- border:1px solid #9875f544;
- padding:8px 12px;border-radius:7px;font-size:11px;
+  background:var(--purple-soft);color:var(--text);
+  border:1px solid rgba(139,92,246,.28);
+  padding:6px 12px;border-radius:8px;font-size:12px;font-weight:500;
 }
+.focus-list{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.focus-item{
+  padding:14px 16px;border-radius:12px;background:var(--panel2);
+  border:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;
+}
+.focus-icon{font-size:20px;line-height:1.2}
+.focus-item h4{font-size:14px;margin-bottom:3px}
+.focus-item span{font-size:12px;color:var(--muted);display:block}
 
 /* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:35px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
 .stat{
- text-align:center;padding:23px 10px;
- background:var(--panel);border:1px solid var(--border);
- border-radius:13px;
+  text-align:center;padding:24px 14px;
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
 }
-.stat h3{font:700 29px "Space Grotesk";color:var(--purple)}
-.stat p{font-size:11px;color:var(--muted);margin-top:7px}
+.stat h3{font:700 32px 'Space Grotesk',sans-serif;color:var(--purple)}
+.stat p{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500}
 
-/* SKILL BARS */
-.skill-item{margin-bottom:20px}
-.skill-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}
-.bar{height:8px;background:var(--panel2);border-radius:10px;overflow:hidden}
-.bar span{
- display:block;height:100%;width:0;
- background:linear-gradient(90deg,var(--purple),var(--blue));
- border-radius:10px;transition:width 1.5s ease;
+/* AI LAB SECTION (COPILOT + BLUEPRINT GENERATOR) */
+.ai-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.ai-box{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:20px;padding:24px;display:flex;flex-direction:column;
+  box-shadow:var(--shadow);
 }
+.ai-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;
+}
+.ai-title{display:flex;align-items:center;gap:10px}
+.ai-badge{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:4px 9px;border-radius:99px;background:rgba(45,212,191,.14);
+  color:var(--teal);border:1px solid rgba(45,212,191,.35);
+}
+.api-toggle-btn{
+  background:var(--panel2);border:1px solid var(--border);
+  padding:6px 11px;border-radius:8px;font-size:11px;color:var(--muted);
+}
+.api-toggle-btn:hover{border-color:var(--purple);color:var(--text)}
+.api-key-bar{
+  display:none;gap:8px;margin-bottom:14px;padding:10px;
+  background:var(--panel2);border-radius:10px;border:1px solid var(--border);
+}
+.api-key-bar.open{display:flex}
+.api-key-bar input{
+  flex:1;background:var(--bg);border:1px solid var(--border);
+  border-radius:8px;padding:7px 10px;font-size:12px;outline:none;
+}
+.chat-messages{
+  flex:1;min-height:270px;max-height:330px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:12px;padding-right:4px;margin-bottom:14px;
+}
+.msg{
+  max-width:86%;padding:12px 15px;border-radius:14px;font-size:13px;line-height:1.65;
+}
+.msg.bot{
+  align-self:flex-start;background:var(--panel2);border:1px solid var(--border);
+  border-bottom-left-radius:4px;
+}
+.msg.user{
+  align-self:flex-end;background:linear-gradient(120deg,#7c3aed,#2563eb);
+  color:#fff;border-bottom-right-radius:4px;
+}
+.prompt-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  font-size:11.5px;padding:6px 11px;border-radius:99px;
+  background:var(--panel2);border:1px solid var(--border);color:var(--muted);
+  transition:.2s;
+}
+.chip:hover{border-color:var(--purple);color:var(--text)}
+.chat-form{display:flex;gap:8px}
+.chat-form input{
+  flex:1;background:var(--bg);border:1px solid var(--border);
+  border-radius:11px;padding:11px 14px;font-size:13px;outline:none;
+}
+.chat-form input:focus{border-color:var(--purple)}
+
+/* BLUEPRINT ARCHITECT */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.field select,.field input,.field textarea{
+  width:100%;background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:10px 12px;font-size:13px;outline:none;
+}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--purple)}
+.blueprint-result{
+  margin-top:14px;padding:16px;border-radius:12px;
+  background:var(--panel2);border:1px solid var(--border);font-size:12.5px;
+}
+.blueprint-result h4{color:var(--blue);font-size:14px;margin-bottom:8px}
+.bp-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bp-tags span{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  background:var(--bg);padding:4px 8px;border-radius:6px;border:1px solid var(--border);
+}
+
+/* TECH STACK MATRIX */
+.stack-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.stack-tab{
+  padding:9px 16px;border-radius:99px;background:var(--panel);
+  border:1px solid var(--border);font-size:12.5px;color:var(--muted);font-weight:500;
+}
+.stack-tab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px;transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--border-hover);box-shadow:var(--shadow)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card-icon{
+  width:44px;height:44px;border-radius:11px;background:var(--purple-soft);
+  display:grid;place-items:center;font-size:21px;
+}
+.level-badge{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  padding:4px 9px;border-radius:6px;background:var(--panel2);color:var(--teal);
+  border:1px solid var(--border);
+}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
 
 /* PROJECTS */
 .project-tools{
- display:flex;justify-content:space-between;
- gap:15px;flex-wrap:wrap;margin-bottom:25px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px;
 }
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filter{
- padding:9px 15px;border-radius:25px;
- background:var(--panel);color:var(--muted);
- border:1px solid var(--border);font-size:11px;
+  padding:8px 16px;border-radius:99px;background:var(--panel);
+  color:var(--muted);border:1px solid var(--border);font-size:12px;font-weight:500;
 }
-.filter.active{background:#8064df;color:white}
+.filter.active{background:var(--purple);color:#fff;border-color:var(--purple)}
 .search{
- background:var(--panel);border:1px solid var(--border);
- border-radius:9px;padding:11px 14px;color:var(--white);
- min-width:190px;outline:none;font-size:12px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;min-width:230px;outline:none;font-size:13px;
 }
+.search:focus{border-color:var(--purple)}
 .project{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;overflow:hidden;transition:.3s;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.3s;
 }
-.project:hover{transform:translateY(-7px);border-color:var(--purple)}
+.project:hover{transform:translateY(-6px);border-color:var(--border-hover);box-shadow:var(--shadow)}
 .project.hide{display:none}
-.project img{
- height:185px;width:100%;object-fit:cover;
- transition:.5s;
+.project-img-wrap{position:relative;overflow:hidden;height:185px}
+.project img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.project:hover img{transform:scale(1.06)}
+.project-badge{
+  position:absolute;top:12px;left:12px;
+  padding:5px 10px;border-radius:6px;
+  background:rgba(11,12,20,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);color:var(--orange);
+  font-family:'JetBrains Mono',monospace;font-size:10px;
 }
-.project:hover img{transform:scale(1.05)}
-.project-content{padding:20px}
-.demo-label{
- display:inline-block;padding:6px 9px;
- background:#ffab671c;color:var(--orange);
- border:1px solid #ffab6740;border-radius:5px;
- font-size:9px;letter-spacing:1px;margin-bottom:12px;
+.project-content{padding:22px;flex:1;display:flex;flex-direction:column}
+.project h3{font-size:17px;margin-bottom:8px}
+.project p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px;flex:1}
+.tech-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tech-pill{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  padding:3px 8px;border-radius:5px;background:var(--panel2);color:var(--muted);
 }
-.project h3{font-size:16px;margin-bottom:9px}
-.project p{font-size:12px;color:var(--muted);line-height:1.8}
-.project button{
- background:none;border:0;color:var(--blue);
- margin-top:15px;font-size:12px;font-weight:700;
+.project-btn{
+  align-self:flex-start;background:none;border:0;color:var(--blue);
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;
 }
-
-/* SERVICES */
-.service-icon{
- width:48px;height:48px;display:grid;place-items:center;
- border-radius:12px;background:#9875f522;
- font-size:23px;margin-bottom:18px;
-}
+.project-btn:hover{color:var(--purple)}
 
 /* JOURNEY */
-.timeline{
- max-width:700px;margin:auto;
- border-left:2px solid var(--purple);padding-left:25px;
-}
+.timeline{max-width:740px;margin:auto;border-left:2px solid var(--purple);padding-left:26px}
 .timeline-card{
- position:relative;background:var(--panel);
- border:1px solid var(--border);padding:23px;
- border-radius:12px;margin-bottom:20px;
+  position:relative;background:var(--panel);border:1px solid var(--border);
+  padding:22px 24px;border-radius:14px;margin-bottom:18px;
 }
-.timeline-card:before{
- content:"";position:absolute;left:-32px;top:25px;
- width:11px;height:11px;border-radius:50%;
- background:var(--teal);box-shadow:0 0 12px var(--teal);
+.timeline-card::before{
+  content:"";position:absolute;left:-33px;top:24px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 12px var(--teal);
 }
-.timeline-card small{color:var(--teal)}
-.timeline-card h3{margin:10px 0}
-.timeline-card p{color:var(--muted);font-size:12px;line-height:1.8}
+.timeline-card small{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:11px}
+.timeline-card h3{margin:6px 0 8px;font-size:17px}
+.timeline-card p{color:var(--muted);font-size:13px;line-height:1.75}
 
 /* CONTACT */
-.contact-box{
- max-width:750px;margin:auto;text-align:center;
- padding:45px 22px;border-radius:20px;
- background:linear-gradient(130deg,#30234b,#183b4a,#392c46);
- border:1px solid #ffffff25;
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px}
+.contact-info{
+  background:linear-gradient(145deg,#241b3d,#132c3a);
+  border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:32px;color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-.contact-box h3{font:700 29px "Space Grotesk";margin-bottom:14px;color:white}
-.contact-box p{font-size:13px;color:#ddd;line-height:1.8}
-.email{display:block;color:#9ce4ff;margin:23px 0;overflow-wrap:anywhere}
-.socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.socials a{
- padding:10px 15px;border:1px solid #ffffff35;
- border-radius:8px;font-size:12px;color:white;
+.contact-info h3{font:700 28px 'Space Grotesk',sans-serif;margin-bottom:12px}
+.contact-info p{color:#cbd5e1;font-size:14px;line-height:1.75}
+.direct-links{margin:24px 0;display:flex;flex-direction:column;gap:12px}
+.direct-item{
+  padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;
+}
+.contact-form-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:30px;
 }
 
 /* FOOTER */
 footer{
- border-top:1px solid var(--border);
- padding:30px 15px;text-align:center;
- color:var(--muted);font-size:11px;line-height:2;
+  border-top:1px solid var(--border);padding:34px 16px;text-align:center;
+  color:var(--muted);font-size:12.5px;line-height:1.9;
 }
-footer span{color:var(--purple)}
+footer span{color:var(--purple);font-weight:600}
 
-/* MODAL */
+/* MODAL & COMMAND PALETTE */
 .modal{
- position:fixed;inset:0;z-index:500;
- background:#000c;display:none;align-items:center;
- justify-content:center;padding:20px;
+  position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;
 }
 .modal.show{display:flex}
 .modal-box{
- max-width:520px;width:100%;background:var(--panel);
- border:1px solid var(--purple);border-radius:17px;
- padding:24px;position:relative;
+  max-width:540px;width:100%;background:var(--panel);
+  border:1px solid var(--border-hover);border-radius:18px;padding:26px;position:relative;
+  box-shadow:var(--shadow);
 }
-.modal-box img{
- width:100%;height:190px;object-fit:cover;
- border-radius:10px;margin-bottom:17px;
-}
-.modal-box h2{color:var(--purple);margin:10px 0}
-.modal-box p{font-size:13px;line-height:1.8;color:var(--muted)}
+.modal-box img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.modal-box h2{font:700 22px 'Space Grotesk',sans-serif;margin:8px 0 10px}
+.modal-box p{font-size:13.5px;line-height:1.75;color:var(--muted)}
 .close{
- position:absolute;right:10px;top:10px;
- background:var(--panel);color:var(--white);
- border:1px solid var(--border);border-radius:50%;
- width:35px;height:35px;
+  position:absolute;right:14px;top:14px;background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);border-radius:50%;width:34px;height:34px;
 }
+.cmd-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:300px;overflow-y:auto}
+.cmd-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--border);
+  font-size:13px;text-align:left;
+}
+.cmd-item:hover{border-color:var(--purple)}
 
-/* BACK TO TOP */
-#topBtn{
- position:fixed;right:20px;bottom:20px;
- width:43px;height:43px;border:0;border-radius:12px;
- background:linear-gradient(120deg,var(--purple),var(--blue));
- color:white;font-size:19px;display:none;z-index:90;
- box-shadow:0 5px 20px #0005;
+/* FLOATING AI WIDGET & BACK TO TOP */
+.fab-group{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;z-index:95}
+.ai-fab{
+  padding:12px 16px;border-radius:99px;border:0;
+  background:linear-gradient(120deg,var(--purple),#2563eb);color:#fff;
+  font-size:13px;font-weight:600;box-shadow:0 10px 28px rgba(124,58,237,.45);
+  display:flex;align-items:center;gap:8px;
 }
-#topBtn.show{display:block}
+#topBtn{
+  align-self:flex-end;width:42px;height:42px;border:1px solid var(--border);border-radius:12px;
+  background:var(--panel);color:var(--text);font-size:17px;display:none;
+}
+#topBtn.show{display:grid;place-items:center}
+
+/* TOAST */
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--panel2);color:var(--text);border:1px solid var(--purple);
+  padding:10px 18px;border-radius:99px;font-size:12.5px;font-weight:500;
+  opacity:0;pointer-events:none;transition:.3s;z-index:999;box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* REVEAL */
-.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal{opacity:0;transform:translateY(22px);transition:.65s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
-@media(max-width:850px){
- .navlinks{gap:13px}
- .navlinks a{font-size:10px}
- .hero{grid-template-columns:1fr;gap:35px}
- .about-grid{grid-template-columns:1fr}
- .grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:920px){
+  .hero,.bento,.ai-grid,.contact-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:600px){
- .menu{display:block}
- .navlinks{
-  display:none;position:absolute;top:76px;left:0;
-  width:100%;padding:25px;background:var(--panel);
-  flex-direction:column;align-items:flex-start;
-  border-bottom:1px solid var(--border);
- }
- .navlinks.open{display:flex}
- .navlinks a{font-size:13px}
- .hero{padding:65px 0;min-height:auto}
- .hero h1{font-size:45px}
- .hero-image img{height:260px}
- .grid{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .section{padding:65px 0}
- .section-head h2{font-size:30px}
- .about-grid img{height:250px}
- .search{width:100%}
+@media(max-width:680px){
+  .menu{display:grid}
+  .cmd-btn span:first-child{display:none}
+  .navlinks{
+    display:none;position:absolute;top:74px;left:0;width:100%;padding:22px;
+    background:var(--panel);flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid var(--border);
+  }
+  .navlinks.open{display:flex}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .section{padding:64px 0}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation:none!important;transition:none!important;
-  scroll-behavior:auto!important;
- }
- .reveal{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-
 <body>
 
 <div id="progress"></div>
 <canvas id="particles"></canvas>
 <div class="blobs">
- <div class="blob b1"></div>
- <div class="blob b2"></div>
- <div class="blob b3"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
 </div>
 <div class="grid-bg"></div>
 
 <header>
- <div class="container nav">
-  <a href="#home" class="logo">NISHU<span>.</span></a>
+  <div class="container nav">
+    <a href="#home" class="logo">NISHU<span>.</span></a>
 
-  <nav class="navlinks" id="navlinks">
-   <a href="#home" class="active">Home</a>
-   <a href="#about">About</a>
-   <a href="#skills">Skills</a>
-   <a href="#services">Services</a>
-   <a href="#projects">Projects</a>
-   <a href="#journey">Journey</a>
-   <a href="#contact">Contact</a>
-  </nav>
+    <nav class="navlinks" id="navlinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#ai-lab">AI Lab</a>
+      <a href="#skills">Tech Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-  <div class="nav-actions">
-   <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
-   <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="nav-actions">
+      <button class="cmd-btn" id="cmdOpen" aria-label="Open command palette">
+        <span>Quick Menu</span>
+        <span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </div>
   </div>
- </div>
 </header>
 
 <main>
 
-<!-- HOME -->
+<!-- HERO -->
 <section class="hero container" id="home">
- <div class="reveal">
-  <div class="pill">✦ CREATIVE MIND • DIGITAL VISION</div>
+  <div class="reveal">
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      <span>Available for Projects & Collaborations</span>
+    </div>
 
-  <h1>Think Beyond.<br><span class="gradient">Create The Future.</span></h1>
+    <h1>Engineering Ideas.<br><span class="gradient">Powered by AI.</span></h1>
 
-  <h2>I'm Nishu Gautam.</h2>
+    <div class="hero-sub">
+      Hi, I'm <strong>Nishu Gautam</strong> — <span class="typing" id="typing"></span><span class="cursor"></span>
+    </div>
 
-  <p>
-   A BCA student, aspiring web developer and technology enthusiast.
-   I love exploring modern technology, building creative websites
-   and transforming ideas into digital experiences.
-  </p>
+    <p>
+      BCA student and aspiring software developer crafting clean web applications,
+      interactive UI/UX interfaces, and practical AI-driven digital products.
+    </p>
 
-  <h3 style="font-size:17px;margin-top:17px">
-   I Explore <span class="typing" id="typing"></span>
-  </h3>
-
-  <div class="actions">
-   <a href="#projects" class="btn primary">Explore My Work ↗</a>
-   <a href="#contact" class="btn">Let's Connect</a>
+    <div class="actions">
+      <a href="#projects" class="btn primary">View Projects ↗</a>
+      <a href="#ai-lab" class="btn">Try Nishu AI ✨</a>
+      <a href="https://github.com/web-nishugautam1" target="_blank" rel="noopener" class="btn">GitHub</a>
+    </div>
   </div>
- </div>
 
- <div class="hero-image reveal">
-  <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Technology workspace">
-  <div class="image-label">
-   <small>MY DIGITAL UNIVERSE</small>
-   <h3>Creativity Meets Technology.</h3>
+  <div class="hero-card reveal">
+    <div class="terminal-bar">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="terminal-title">nishu.profile.json</div>
+      <span style="font-size:11px;color:var(--teal)">● Online</span>
+    </div>
+    <div class="terminal-body">
+      <div class="code-line"><span class="c-purple">const</span> <span class="c-blue">developer</span> = {</div>
+      <div class="code-line">&nbsp;&nbsp;name: <span class="c-teal">"Nishu Gautam"</span>,</div>
+      <div class="code-line">&nbsp;&nbsp;degree: <span class="c-teal">"BCA (Computer Applications)"</span>,</div>
+      <div class="code-line">&nbsp;&nbsp;focus: [<span class="c-orange">"Full-Stack Web"</span>, <span class="c-orange">"AI Tools"</span>, <span class="c-orange">"UI/UX"</span>],</div>
+      <div class="code-line">&nbsp;&nbsp;mindset: <span class="c-teal">"Build, Learn, Iterate"</span></div>
+      <div class="code-line">};</div>
+
+      <div class="hero-mini-ai">
+        <small>✦ AI PORTFOLIO COPILOT READY</small>
+        <p>Ask my built-in AI assistant about my tech stack, projects, or generate a custom project blueprint below.</p>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
 <!-- ABOUT -->
 <section class="section" id="about">
- <div class="container">
-  <div class="section-head reveal">
-   <small>GET TO KNOW ME</small>
-   <h2>About <span class="gradient">Me</span></h2>
-   <p>A curious mind with a passion for technology and innovation.</p>
-  </div>
-
-  <div class="about-grid">
-   <img class="reveal" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Collaborative technology workspace">
-
-   <div class="about-text reveal">
-    <h3>Building Ideas Into Experiences.</h3>
-    <p>
-     I'm Nishu Gautam, currently pursuing BCA.
-     My interests include website development, UI/UX design,
-     artificial intelligence and digital innovation.
-     <br><br>
-     I enjoy learning new technologies, experimenting with
-     creative ideas and developing projects that solve
-     practical problems.
-     <br><br>
-     My goal is to become a skilled developer and keep
-     improving through real-world projects.
-    </p>
-    <div class="tags">
-     <span class="tag">BCA Student</span>
-     <span class="tag">Web Developer</span>
-     <span class="tag">AI Explorer</span>
-     <span class="tag">Tech Enthusiast</span>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 // OVERVIEW</span>
+      <h2>About <span class="gradient">Me</span></h2>
+      <p>Combining computer science fundamentals with modern web and AI engineering.</p>
     </div>
-   </div>
-  </div>
 
-  <div class="stats reveal">
-   <div class="stat"><h3>01</h3><p>Creative Mind</p></div>
-   <div class="stat"><h3>24/7</h3><p>Learning Mindset</p></div>
-   <div class="stat"><h3>∞</h3><p>New Ideas</p></div>
-   <div class="stat"><h3>2026</h3><p>Digital Journey</p></div>
+    <div class="bento">
+      <div class="bento-card reveal">
+        <h3>Turning Concepts Into Working Software.</h3>
+        <p>
+          I'm Nishu Gautam, a Bachelor of Computer Applications (BCA) student focused on
+          modern web development, user-centric design, and artificial intelligence integration.
+        </p>
+        <p>
+          Rather than just studying theory, I build practical prototypes—from business billing
+          systems and event platforms to AI assistant dashboards—constantly refining code quality,
+          responsiveness, and performance.
+        </p>
+        <div class="tags">
+          <span class="tag">BCA Undergraduate</span>
+          <span class="tag">Web Developer</span>
+          <span class="tag">AI Integration</span>
+          <span class="tag">Problem Solver</span>
+        </div>
+      </div>
+
+      <div class="bento-card reveal">
+        <h3>Core Focus Areas</h3>
+        <div class="focus-list">
+          <div class="focus-item">
+            <div class="focus-icon">⚡</div>
+            <div>
+              <h4>Modern Frontend Architecture</h4>
+              <span>Responsive, accessible, fast interfaces with HTML, CSS & JS.</span>
+            </div>
+          </div>
+          <div class="focus-item">
+            <div class="focus-icon">🤖</div>
+            <div>
+              <h4>AI-Powered Workflows</h4>
+              <span>Integrating LLM APIs and smart automation into web apps.</span>
+            </div>
+          </div>
+          <div class="focus-item">
+            <div class="focus-icon">🗄️</div>
+            <div>
+              <h4>Data & Logic Foundations</h4>
+              <span>Python programming, SQL databases, and structured systems.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><h3 data-target="6" data-suffix="+">6+</h3><p>Featured Concepts</p></div>
+      <div class="stat"><h3 data-target="4" data-suffix="+">4+</h3><p>Core Languages</p></div>
+      <div class="stat"><h3>24/7</h3><p>Continuous Learning</p></div>
+      <div class="stat"><h3>2026</h3><p>Active Builder</p></div>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- SKILLS -->
+<!-- AI LAB SECTION -->
+<section class="section" id="ai-lab">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 // INTERACTIVE AI SUITE</span>
+      <h2>Nishu <span class="gradient">AI Lab</span></h2>
+      <p>Chat with my portfolio assistant or generate an instant technical blueprint for your next project.</p>
+    </div>
+
+    <div class="ai-grid">
+      <!-- AI COPILOT CHAT -->
+      <div class="ai-box reveal">
+        <div class="ai-header">
+          <div class="ai-title">
+            <span style="font-size:20px">🤖</span>
+            <div>
+              <h3 style="font-size:16px">Nishu AI Copilot</h3>
+              <span style="font-size:11px;color:var(--muted)" id="aiModeLabel">Smart Local Engine • Instant</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="ai-badge">ACTIVE</span>
+            <button class="api-toggle-btn" id="toggleApiBar" title="Optional: Connect Gemini API Key">🔑 API Key</button>
+          </div>
+        </div>
+
+        <div class="api-key-bar" id="apiKeyBar">
+          <input type="password" id="geminiKeyInput" placeholder="Optional: Paste Gemini API Key for live LLM mode...">
+          <button class="btn primary" style="padding:7px 13px;font-size:12px" id="saveApiKey">Connect</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            Hello! I'm <strong>Nishu AI</strong>. Ask me anything about Nishu's skills, BCA studies, featured projects, or how to collaborate on a website or AI tool.
+          </div>
+        </div>
+
+        <div class="prompt-chips">
+          <button class="chip" data-q="What are Nishu's best projects?">Best projects?</button>
+          <button class="chip" data-q="What is Nishu's tech stack?">Tech stack?</button>
+          <button class="chip" data-q="Tell me about SmartBill Pro and Nexus AI">SmartBill & Nexus AI</button>
+          <button class="chip" data-q="How can I contact or hire Nishu?">Hire / Contact</button>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ask about skills, projects, or availability..." autocomplete="off" required>
+          <button type="submit" class="btn primary" style="padding:11px 18px">Send</button>
+        </form>
+      </div>
+
+      <!-- AI PROJECT ARCHITECT -->
+      <div class="ai-box reveal">
+        <div class="ai-header">
+          <div class="ai-title">
+            <span style="font-size:20px">🧠</span>
+            <div>
+              <h3 style="font-size:16px">AI Project Blueprint</h3>
+              <span style="font-size:11px;color:var(--muted)">Instant Stack & Scope Estimator</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bpType">What do you want to build?</label>
+          <select id="bpType">
+            <option value="ai-web">AI-Powered Web Assistant / Dashboard</option>
+            <option value="business">Business Website & Billing Portal</option>
+            <option value="portfolio">Modern Brand / Portfolio Experience</option>
+            <option value="automation">Python Data / Workflow Tool</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bpScale">Project Scope</label>
+          <select id="bpScale">
+            <option value="mvp">Prototype / MVP (Fast Launch)</option>
+            <option value="standard">Full Multi-Section Web App</option>
+            <option value="custom">Custom Interactive Experience</option>
+          </select>
+        </div>
+
+        <button class="btn primary" id="generateBpBtn" style="width:100%">Generate AI Architecture ⚡</button>
+
+        <div class="blueprint-result" id="bpOutput">
+          <h4>Recommended Stack: AI Web Assistant</h4>
+          <p style="color:var(--muted)">Responsive frontend paired with REST API integration, dark/light UI system, and prompt workflows.</p>
+          <div class="bp-tags">
+            <span>HTML5 / CSS3</span>
+            <span>JavaScript ES6+</span>
+            <span>Gemini API</span>
+            <span>GitHub Pages</span>
+          </div>
+          <button class="btn" id="sendBpEmail" style="width:100%;margin-top:6px;padding:9px">Send This Brief to Nishu ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS / TECH STACK -->
 <section class="section" id="skills">
- <div class="container">
-  <div class="section-head reveal">
-   <small>MY CREATIVE TOOLKIT</small>
-   <h2>Skills & <span class="gradient">Interests</span></h2>
-   <p>My learning areas and technologies.</p>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 // CAPABILITIES</span>
+      <h2>Technical <span class="gradient">Stack</span></h2>
+      <p>Languages, frameworks, and tools I use to design and build digital solutions.</p>
+    </div>
+
+    <div class="stack-tabs reveal">
+      <button class="stack-tab active" data-stack="all">All Capabilities</button>
+      <button class="stack-tab" data-stack="frontend">Frontend & UI</button>
+      <button class="stack-tab" data-stack="backend">Programming & Data</button>
+      <button class="stack-tab" data-stack="ai">AI & Innovation</button>
+    </div>
+
+    <div class="grid" id="stackGrid">
+      <div class="card reveal" data-group="frontend">
+        <div class="card-top">
+          <div class="card-icon">🌐</div>
+          <span class="level-badge">Core • 85%</span>
+        </div>
+        <h3>HTML5 & Modern CSS</h3>
+        <p>Semantic architecture, Flexbox/Grid systems, responsive layouts, and custom animations.</p>
+      </div>
+
+      <div class="card reveal" data-group="frontend">
+        <div class="card-top">
+          <div class="card-icon">⚡</div>
+          <span class="level-badge">Intermediate • 70%</span>
+        </div>
+        <h3>JavaScript (ES6+)</h3>
+        <p>DOM manipulation, Fetch APIs, asynchronous logic, state management, and interactive UIs.</p>
+      </div>
+
+      <div class="card reveal" data-group="backend">
+        <div class="card-top">
+          <div class="card-icon">🐍</div>
+          <span class="level-badge">Foundational • 65%</span>
+        </div>
+        <h3>Python Programming</h3>
+        <p>Problem solving, algorithmic logic, scripting, and backend fundamentals.</p>
+      </div>
+
+      <div class="card reveal" data-group="backend">
+        <div class="card-top">
+          <div class="card-icon">🗄️</div>
+          <span class="level-badge">Academic • 70%</span>
+        </div>
+        <h3>SQL & DBMS</h3>
+        <p>Relational database design, structured queries, normalization, and data integrity.</p>
+      </div>
+
+      <div class="card reveal" data-group="frontend">
+        <div class="card-top">
+          <div class="card-icon">🎨</div>
+          <span class="level-badge">Strong • 80%</span>
+        </div>
+        <h3>UI / UX Design</h3>
+        <p>Clean visual hierarchy, glassmorphism, accessible contrast, and mobile-first prototyping.</p>
+      </div>
+
+      <div class="card reveal" data-group="ai">
+        <div class="card-top">
+          <div class="card-icon">🤖</div>
+          <span class="level-badge">Active Focus</span>
+        </div>
+        <h3>AI & Prompt Engineering</h3>
+        <p>Building LLM-powered web interfaces, smart assistants, and generative workflows.</p>
+      </div>
+    </div>
   </div>
-
-  <div class="grid">
-   <div class="card reveal"><div class="emoji">🌐</div><h3>HTML & CSS</h3><p>Website structure, responsive layouts and styling.</p></div>
-   <div class="card reveal"><div class="emoji">⚡</div><h3>JavaScript</h3><p>Interactive websites and front-end functionality.</p></div>
-   <div class="card reveal"><div class="emoji">🐍</div><h3>Python</h3><p>Programming fundamentals and problem solving.</p></div>
-   <div class="card reveal"><div class="emoji">🗄️</div><h3>Database</h3><p>SQL, DBMS and data management concepts.</p></div>
-   <div class="card reveal"><div class="emoji">🎨</div><h3>UI / UX Design</h3><p>Modern visual design and user experiences.</p></div>
-   <div class="card reveal"><div class="emoji">🤖</div><h3>Artificial Intelligence</h3><p>Exploring AI tools and intelligent applications.</p></div>
-  </div>
-
-  <div style="max-width:700px;margin:45px auto 0" class="reveal">
-   <h3 style="font:700 23px 'Space Grotesk';margin-bottom:25px">My Learning Progress</h3>
-
-   <div class="skill-item">
-    <div class="skill-top"><span>HTML & CSS</span><span>Learning</span></div>
-    <div class="bar"><span data-width="75%"></span></div>
-   </div>
-
-   <div class="skill-item">
-    <div class="skill-top"><span>JavaScript</span><span>Learning</span></div>
-    <div class="bar"><span data-width="55%"></span></div>
-   </div>
-
-   <div class="skill-item">
-    <div class="skill-top"><span>Python</span><span>Learning</span></div>
-    <div class="bar"><span data-width="45%"></span></div>
-   </div>
-
-   <div class="skill-item">
-    <div class="skill-top"><span>UI / UX</span><span>Learning</span></div>
-    <div class="bar"><span data-width="65%"></span></div>
-   </div>
-   <p style="font-size:10px;color:var(--muted)">Illustrative self-assessment. Update percentages as your skills develop.</p>
-  </div>
- </div>
-</section>
-
-<!-- SERVICES -->
-<section class="section" id="services">
- <div class="container">
-  <div class="section-head reveal">
-   <small>WHAT I EXPLORE</small>
-   <h2>Creative <span class="gradient">Services</span></h2>
-   <p>Areas in which I develop and experiment with digital solutions.</p>
-  </div>
-
-  <div class="grid">
-   <div class="card reveal">
-    <div class="service-icon">💻</div>
-    <h3>Website Development</h3>
-    <p>Responsive website interfaces using modern web technologies.</p>
-   </div>
-   <div class="card reveal">
-    <div class="service-icon">🎨</div>
-    <h3>UI / UX Design</h3>
-    <p>Clean layouts, creative designs and user-friendly experiences.</p>
-   </div>
-   <div class="card reveal">
-    <div class="service-icon">🤖</div>
-    <h3>AI Experiments</h3>
-    <p>Exploring AI-powered ideas and intelligent digital tools.</p>
-   </div>
-  </div>
- </div>
 </section>
 
 <!-- PROJECTS -->
 <section class="section" id="projects">
- <div class="container">
-  <div class="section-head reveal">
-   <small>MY EXPERIMENTAL WORKSPACE</small>
-   <h2>Featured <span class="gradient">Projects</span></h2>
-   <p>Creative concepts, website prototypes and digital experiments.</p>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 // PORTFOLIO</span>
+      <h2>Featured <span class="gradient">Projects</span></h2>
+      <p>Web platforms, business applications, and AI interface concepts.</p>
+    </div>
+
+    <div class="project-tools reveal">
+      <div class="filters">
+        <button class="filter active" data-filter="all">All Projects</button>
+        <button class="filter" data-filter="web">Web Apps</button>
+        <button class="filter" data-filter="ai">AI & Tech</button>
+        <button class="filter" data-filter="creative">Brand & UI</button>
+      </div>
+      <input class="search" id="projectSearch" placeholder="Search by name or tech..." aria-label="Search projects">
+    </div>
+
+    <div class="grid" id="projectGrid">
+      <article class="project reveal" data-category="ai" data-name="nexus ai dashboard assistant">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85" alt="Nexus AI interface">
+          <span class="project-badge">AI CONCEPT</span>
+        </div>
+        <div class="project-content">
+          <h3>NEXUS AI</h3>
+          <p>Next-generation AI assistant workspace featuring contextual prompts and modular dashboard widgets.</p>
+          <div class="tech-row">
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">AI API</span>
+            <span class="tech-pill">Glass UI</span>
+          </div>
+          <button class="project-btn" onclick="showProject(0)">View Case Details ↗</button>
+        </div>
+      </article>
+
+      <article class="project reveal" data-category="web" data-name="smartbill pro billing invoice">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=85" alt="SmartBill Pro dashboard">
+          <span class="project-badge">WEB APP</span>
+        </div>
+        <div class="project-content">
+          <h3>SMARTBILL PRO</h3>
+          <p>Automated billing, customer ledger, and invoice generation concept built for small businesses.</p>
+          <div class="tech-row">
+            <span class="tech-pill">HTML/CSS</span>
+            <span class="tech-pill">JS Logic</span>
+            <span class="tech-pill">DBMS</span>
+          </div>
+          <button class="project-btn" onclick="showProject(1)">View Case Details ↗</button>
+        </div>
+      </article>
+
+      <article class="project reveal" data-category="web" data-name="sondaria event celebration">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Sondaria website">
+          <span class="project-badge">CLIENT CONCEPT</span>
+        </div>
+        <div class="project-content">
+          <h3>SONDARIA</h3>
+          <p>Responsive celebration and event decoration showcase with package browsing and instant booking inquiry.</p>
+          <div class="tech-row">
+            <span class="tech-pill">Responsive UI</span>
+            <span class="tech-pill">CSS Grid</span>
+            <span class="tech-pill">UX</span>
+          </div>
+          <button class="project-btn" onclick="showProject(2)">View Case Details ↗</button>
+        </div>
+      </article>
+
+      <article class="project reveal" data-category="ai" data-name="connecto chat video communication">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Connecto platform">
+          <span class="project-badge">PROTOTYPE</span>
+        </div>
+        <div class="project-content">
+          <h3>CONNECTO</h3>
+          <p>Real-time peer discovery and communication platform concept for instant text and video networking.</p>
+          <div class="tech-row">
+            <span class="tech-pill">WebRTC UI</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Real-Time</span>
+          </div>
+          <button class="project-btn" onclick="showProject(3)">View Case Details ↗</button>
+        </div>
+      </article>
+
+      <article class="project reveal" data-category="creative" data-name="intellix media digital agency">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="Intellix Media">
+          <span class="project-badge">BRAND SYSTEM</span>
+        </div>
+        <div class="project-content">
+          <h3>INTELLIX MEDIA</h3>
+          <p>Modern creative digital agency identity and high-converting landing page architecture.</p>
+          <div class="tech-row">
+            <span class="tech-pill">Branding</span>
+            <span class="tech-pill">Typography</span>
+            <span class="tech-pill">Motion</span>
+          </div>
+          <button class="project-btn" onclick="showProject(4)">View Case Details ↗</button>
+        </div>
+      </article>
+
+      <article class="project reveal" data-category="creative" data-name="neon universe interactive visuals">
+        <div class="project-img-wrap">
+          <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=85" alt="Neon Universe">
+          <span class="project-badge">CANVAS LAB</span>
+        </div>
+        <div class="project-content">
+          <h3>NEON UNIVERSE</h3>
+          <p>Interactive HTML5 Canvas particle playground exploring physics, lighting, and generative visuals.</p>
+          <div class="tech-row">
+            <span class="tech-pill">Canvas 2D</span>
+            <span class="tech-pill">Math/Physics</span>
+            <span class="tech-pill">Interactive</span>
+          </div>
+          <button class="project-btn" onclick="showProject(5)">View Case Details ↗</button>
+        </div>
+      </article>
+    </div>
+    <p id="noProjects" style="display:none;text-align:center;color:var(--muted);padding:28px">No matching projects found. Try clearing your filter.</p>
   </div>
-
-  <div class="project-tools reveal">
-   <div class="filters">
-    <button class="filter active" data-filter="all">All</button>
-    <button class="filter" data-filter="web">Web Design</button>
-    <button class="filter" data-filter="ai">AI & Tech</button>
-    <button class="filter" data-filter="creative">Creative</button>
-   </div>
-   <input class="search" id="projectSearch" placeholder="Search projects..." aria-label="Search projects">
-  </div>
-
-  <div class="grid" id="projectGrid">
-
-   <article class="project reveal" data-category="ai" data-name="nexus ai">
-    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85" alt="AI concept">
-    <div class="project-content">
-     <span class="demo-label">CONCEPT</span>
-     <h3>NEXUS AI</h3>
-     <p>Futuristic AI assistant dashboard concept.</p>
-     <button onclick="showProject(0)">Explore Details ↗</button>
-    </div>
-   </article>
-
-   <article class="project reveal" data-category="web" data-name="smartbill pro">
-    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=85" alt="Billing dashboard">
-    <div class="project-content">
-     <span class="demo-label">PROJECT CONCEPT</span>
-     <h3>SMARTBILL PRO</h3>
-     <p>Billing, invoice and business management application concept.</p>
-     <button onclick="showProject(1)">Explore Details ↗</button>
-    </div>
-   </article>
-
-   <article class="project reveal" data-category="web" data-name="sondaria">
-    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Event decoration">
-    <div class="project-content">
-     <span class="demo-label">WEB PROJECT</span>
-     <h3>SONDARIA</h3>
-     <p>Celebration, birthday and event decoration website.</p>
-     <button onclick="showProject(2)">Explore Details ↗</button>
-    </div>
-   </article>
-
-   <article class="project reveal" data-category="ai" data-name="connecto">
-    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Communication technology">
-    <div class="project-content">
-     <span class="demo-label">CONCEPT</span>
-     <h3>CONNECTO</h3>
-     <p>Random text and video communication platform concept.</p>
-     <button onclick="showProject(3)">Explore Details ↗</button>
-    </div>
-   </article>
-
-   <article class="project reveal" data-category="creative" data-name="intellix media">
-    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="Digital agency">
-    <div class="project-content">
-     <span class="demo-label">BRAND CONCEPT</span>
-     <h3>INTELLIX MEDIA</h3>
-     <p>Creative digital agency and branding experience.</p>
-     <button onclick="showProject(4)">Explore Details ↗</button>
-    </div>
-   </article>
-
-   <article class="project reveal" data-category="creative" data-name="neon universe">
-    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=85" alt="Digital futuristic visuals">
-    <div class="project-content">
-     <span class="demo-label">EXPERIMENT</span>
-     <h3>NEON UNIVERSE</h3>
-     <p>Experimental digital visual and interactive design.</p>
-     <button onclick="showProject(5)">Explore Details ↗</button>
-    </div>
-   </article>
-
-  </div>
-  <p id="noProjects" style="display:none;text-align:center;color:var(--muted);padding:25px">No matching projects found.</p>
- </div>
 </section>
 
 <!-- JOURNEY -->
 <section class="section" id="journey">
- <div class="container">
-  <div class="section-head reveal">
-   <small>MY GROWTH STORY</small>
-   <h2>My <span class="gradient">Journey</span></h2>
-   <p>Learning, experimenting and moving forward.</p>
-  </div>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 // MILESTONES</span>
+      <h2>My <span class="gradient">Journey</span></h2>
+      <p>Continuous growth through academic foundations and hands-on building.</p>
+    </div>
 
-  <div class="timeline">
-   <div class="timeline-card reveal">
-    <small>EDUCATION</small>
-    <h3>Bachelor of Computer Applications</h3>
-    <p>Exploring computer science, programming, databases and software development.</p>
-   </div>
-   <div class="timeline-card reveal">
-    <small>WEB DEVELOPMENT</small>
-    <h3>Building Digital Experiences</h3>
-    <p>Practising HTML, CSS, JavaScript and responsive web development.</p>
-   </div>
-   <div class="timeline-card reveal">
-    <small>PROJECT DEVELOPMENT</small>
-    <h3>Creating Projects</h3>
-    <p>Experimenting with billing systems, websites, dashboards and digital products.</p>
-   </div>
-   <div class="timeline-card reveal">
-    <small>FUTURE GOAL</small>
-    <h3>Becoming a Professional Developer</h3>
-    <p>Improving technical knowledge and building practical software solutions.</p>
-   </div>
+    <div class="timeline">
+      <div class="timeline-card reveal">
+        <small>ACADEMIC FOUNDATION</small>
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Building strong fundamentals in computer science, programming languages, data structures, and database management systems.</p>
+      </div>
+      <div class="timeline-card reveal">
+        <small>FRONTEND & UI ENGINEERING</small>
+        <h3>Crafting Modern Web Experiences</h3>
+        <p>Designing responsive, accessible web interfaces with clean HTML, CSS, JavaScript, and interactive animations.</p>
+      </div>
+      <div class="timeline-card reveal">
+        <small>AI & PRODUCT PROTOTYPING</small>
+        <h3>Building Practical Concepts</h3>
+        <p>Developing billing tools, AI dashboards, and client-ready web templates while publishing code on GitHub.</p>
+      </div>
+      <div class="timeline-card reveal">
+        <small>NEXT CHAPTER</small>
+        <h3>Full-Stack & AI Software Developer</h3>
+        <p>Scaling into production full-stack applications and intelligent AI solutions that solve real-world problems.</p>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
 <!-- CONTACT -->
 <section class="section" id="contact">
- <div class="container">
-  <div class="section-head reveal">
-   <small>LET'S CONNECT</small>
-   <h2>Get In <span class="gradient">Touch</span></h2>
-   <p>Ideas, opportunities and creative collaborations.</p>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">06 // COLLABORATE</span>
+      <h2>Get In <span class="gradient">Touch</span></h2>
+      <p>Have a project idea, collaboration, or opportunity? Send a quick brief below.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div>
+          <h3>Let's Build Something Meaningful.</h3>
+          <p>
+            Whether you need a modern responsive website, a UI prototype, or want to collaborate
+            on an AI experiment, feel free to reach out directly.
+          </p>
+
+          <div class="direct-links">
+            <div class="direct-item">
+              <span>📧 Ytnishugautam123@gmail.com</span>
+              <button class="chip" id="copyEmail" style="color:#fff;border-color:rgba(255,255,255,.25)">Copy</button>
+            </div>
+            <a class="direct-item" href="https://github.com/web-nishugautam1" target="_blank" rel="noopener">
+              <span>💻 github.com/web-nishugautam1</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:#94a3b8">Typical response time: Within 24 hours.</p>
+      </div>
+
+      <form class="contact-form-card reveal" id="contactForm">
+        <div class="field">
+          <label for="senderName">Your Name</label>
+          <input type="text" id="senderName" placeholder="e.g., Rahul Sharma" required>
+        </div>
+        <div class="field">
+          <label for="senderEmail">Your Email</label>
+          <input type="email" id="senderEmail" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="projectTopic">Topic</label>
+          <select id="projectTopic">
+            <option>Website Development</option>
+            <option>AI Feature / Dashboard</option>
+            <option>UI/UX Design</option>
+            <option>Collaboration / Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="senderMsg">Project Details</label>
+          <textarea id="senderMsg" rows="3" placeholder="Tell me briefly about your idea..." required></textarea>
+        </div>
+        <button type="submit" class="btn primary" style="width:100%">Compose & Send Inquiry ↗</button>
+      </form>
+    </div>
   </div>
-
-  <div class="contact-box reveal">
-   <h3>Let's Build Something Amazing.</h3>
-   <p>Have an idea, opportunity or interesting project?<br>Let's connect and create something meaningful.</p>
-
-   <a class="email" id="emailText" href="mailto:Ytnishugautam123@gmail.com">
-    Ytnishugautam123@gmail.com
-   </a>
-
-   <div class="actions" style="justify-content:center">
-    <a class="btn primary" href="mailto:Ytnishugautam123@gmail.com?subject=Project%20Enquiry">Send Email ↗</a>
-    <button class="btn" id="copyEmail">Copy Email 📋</button>
-   </div>
-
-   <div class="socials">
-    <a href="https://github.com/web-nishugautam1" target="_blank" rel="noopener">GitHub ↗</a>
-   </div>
-  </div>
- </div>
 </section>
 
 </main>
 
 <footer>
- <h3 style="font:800 23px 'Space Grotesk';color:var(--white)">NISHU<span style="color:var(--purple)">.</span></h3>
- Designed & Developed by <span>Nishu Gautam</span><br>
- © <span id="year">2026</span> Nishu Gautam. All Rights Reserved.<br>
- Creative Mind • Digital Vision • Future Technology
+  <div style="font:700 22px 'Space Grotesk',sans-serif;color:var(--text);margin-bottom:4px">NISHU<span>.</span></div>
+  Designed & Engineered by <span>Nishu Gautam</span> • © <span id="year">2026</span> All Rights Reserved.
 </footer>
 
 <!-- PROJECT MODAL -->
-<div class="modal" id="modal" onclick="outsideClose(event)">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">✕</button>
-  <img id="modalImg" src="" alt="Project preview">
-  <span class="demo-label">PROJECT INFORMATION</span>
-  <h2 id="modalTitle"></h2>
-  <p id="modalText"></p>
-  <br>
-  <a class="btn primary" href="mailto:Ytnishugautam123@gmail.com?subject=Project%20Enquiry">Discuss This Idea ↗</a>
- </div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()" aria-label="Close modal">✕</button>
+    <img id="modalImg" src="" alt="Project preview">
+    <span class="eyebrow" id="modalTag">PROJECT DETAILS</span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="bp-tags" id="modalStack" style="margin:14px 0 18px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" id="modalMailLink" href="mailto:Ytnishugautam123@gmail.com">Request Similar Project ↗</a>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
 </div>
 
-<button id="topBtn" aria-label="Back to top">↑</button>
+<!-- COMMAND PALETTE -->
+<div class="modal" id="cmdModal" onclick="if(event.target===this)closeCmd()">
+  <div class="modal-box" style="max-width:460px">
+    <button class="close" onclick="closeCmd()" aria-label="Close command menu">✕</button>
+    <h3 style="font:700 18px 'Space Grotesk',sans-serif;margin-bottom:10px">Quick Navigation & Actions</h3>
+    <input class="search" id="cmdSearch" placeholder="Type a command..." style="width:100%">
+    <div class="cmd-list" id="cmdList"></div>
+  </div>
+</div>
+
+<!-- FLOATING CONTROLS -->
+<div class="fab-group">
+  <button id="topBtn" aria-label="Back to top">↑</button>
+  <button class="ai-fab" id="openAiFab">✨ Ask Nishu AI</button>
+</div>
+
+<div id="toast"></div>
 
 <script>
+/* TOAST HELPER */
+const toastEl=document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2600);
+}
+
 /* MOBILE NAV */
 const menuBtn=document.getElementById("menuBtn");
 const navlinks=document.getElementById("navlinks");
-
 menuBtn.addEventListener("click",()=>{
- navlinks.classList.toggle("open");
- menuBtn.textContent=navlinks.classList.contains("open")?"✕":"☰";
+  navlinks.classList.toggle("open");
+  menuBtn.textContent=navlinks.classList.contains("open")?"✕":"☰";
 });
-
-document.querySelectorAll(".navlinks a").forEach(a=>{
- a.addEventListener("click",()=>{
+document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>{
   navlinks.classList.remove("open");
   menuBtn.textContent="☰";
- });
-});
+}));
 
 /* THEME SWITCH */
 const themeBtn=document.getElementById("themeBtn");
-
-if(localStorage.getItem("nishu-theme")==="light"){
- document.body.classList.add("light");
- themeBtn.textContent="🌙";
+function applyTheme(mode){
+  document.body.classList.toggle("light",mode==="light");
+  themeBtn.textContent=mode==="light"?"🌙":"☀️";
+  localStorage.setItem("nishu-theme",mode);
 }
-
+if(localStorage.getItem("nishu-theme")==="light")applyTheme("light");
 themeBtn.addEventListener("click",()=>{
- document.body.classList.toggle("light");
- const light=document.body.classList.contains("light");
- themeBtn.textContent=light?"🌙":"☀️";
- localStorage.setItem("nishu-theme",light?"light":"dark");
+  const next=document.body.classList.contains("light")?"dark":"light";
+  applyTheme(next);
+  showToast(`Switched to ${next} mode`);
 });
 
-/* TYPING ANIMATION */
-const words=["Web Development.","Artificial Intelligence.","Creative Design.","Digital Innovation."];
-let wordIndex=0,charIndex=0,deleting=false;
-const typing=document.getElementById("typing");
-
-function typeEffect(){
- const word=words[wordIndex];
- typing.textContent=word.substring(0,charIndex);
-
- if(!deleting){
-  charIndex++;
-  if(charIndex>word.length){
-   deleting=true;
-   setTimeout(typeEffect,1000);
-   return;
+/* TYPING EFFECT */
+const roles=["Web Developer.","AI Explorer.","UI/UX Designer.","BCA Student."];
+let rIdx=0,cIdx=0,del=false;
+const typingEl=document.getElementById("typing");
+function typeLoop(){
+  const word=roles[rIdx];
+  typingEl.textContent=word.substring(0,cIdx);
+  if(!del){
+    cIdx++;
+    if(cIdx>word.length){del=true;setTimeout(typeLoop,1100);return;}
+  }else{
+    cIdx--;
+    if(cIdx<0){del=false;rIdx=(rIdx+1)%roles.length;cIdx=0;}
   }
- }else{
-  charIndex--;
-  if(charIndex<0){
-   deleting=false;
-   wordIndex=(wordIndex+1)%words.length;
-   charIndex=0;
-  }
- }
- setTimeout(typeEffect,deleting?45:85);
+  setTimeout(typeLoop,del?40:80);
 }
-typeEffect();
+typeLoop();
 
-/* SCROLL PROGRESS + TOP BUTTON */
+/* SCROLL PROGRESS, TOP BUTTON & ACTIVE NAV */
 const progress=document.getElementById("progress");
 const topBtn=document.getElementById("topBtn");
-
 window.addEventListener("scroll",()=>{
- const max=document.documentElement.scrollHeight-window.innerHeight;
- progress.style.width=(max>0?window.scrollY/max*100:0)+"%";
- topBtn.classList.toggle("show",window.scrollY>450);
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?(window.scrollY/max)*100:0)+"%";
+  topBtn.classList.toggle("show",window.scrollY>450);
 });
+topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 
-topBtn.addEventListener("click",()=>{
- window.scrollTo({top:0,behavior:"smooth"});
-});
-
-/* ACTIVE NAVIGATION */
 const sections=document.querySelectorAll("main section[id]");
 const navItems=document.querySelectorAll(".navlinks a");
-
-const sectionObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   navItems.forEach(a=>{
-    a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id);
-   });
-  }
- });
+const secObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navItems.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));
+    }
+  });
 },{rootMargin:"-35% 0px -55% 0px"});
-
-sections.forEach(s=>sectionObserver.observe(s));
+sections.forEach(s=>secObs.observe(s));
 
 /* SCROLL REVEAL */
-const revealObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("visible");
-   revealObserver.unobserve(entry.target);
-  }
- });
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("visible");revObs.unobserve(e.target);}
+  });
 },{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revObs.observe(el));
 
-document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+/* NISHU AI COPILOT (SMART LOCAL ENGINE + OPTIONAL GEMINI API) */
+let customGeminiKey="";
+const toggleApiBar=document.getElementById("toggleApiBar");
+const apiKeyBar=document.getElementById("apiKeyBar");
+const saveApiKey=document.getElementById("saveApiKey");
+const geminiKeyInput=document.getElementById("geminiKeyInput");
+const aiModeLabel=document.getElementById("aiModeLabel");
 
-/* SKILL BAR ANIMATION */
-const skillObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.querySelectorAll(".bar span").forEach(bar=>{
-    bar.style.width=bar.dataset.width;
-   });
-   skillObserver.unobserve(entry.target);
+toggleApiBar.addEventListener("click",()=>apiKeyBar.classList.toggle("open"));
+saveApiKey.addEventListener("click",()=>{
+  const val=geminiKeyInput.value.trim();
+  if(!val){
+    customGeminiKey="";
+    aiModeLabel.textContent="Smart Local Engine • Instant";
+    apiKeyBar.classList.remove("open");
+    showToast("Reverted to Smart Local AI Engine");
+    return;
   }
- });
-
-},{threshold:.2});
-
-document.querySelectorAll("#skills .reveal").forEach(el=>{
- if(el.querySelector(".bar"))skillObserver.observe(el);
+  customGeminiKey=val;
+  aiModeLabel.textContent="Gemini 2.5 Flash • Connected";
+  apiKeyBar.classList.remove("open");
+  showToast("Live Gemini API key connected!");
 });
 
-/* PROJECT FILTER */
+const chatMessages=document.getElementById("chatMessages");
+const chatForm=document.getElementById("chatForm");
+const chatInput=document.getElementById("chatInput");
+
+function appendMsg(text,who){
+  const div=document.createElement("div");
+  div.className=`msg ${who}`;
+  div.innerHTML=text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+  return div;
+}
+
+function localAiResponse(q){
+  const s=q.toLowerCase();
+  if(s.includes("project")||s.includes("work")||s.includes("smartbill")||s.includes("nexus")||s.includes("sondaria")){
+    return "Nishu has built 6 featured concepts: <strong>NEXUS AI</strong> (AI assistant dashboard), <strong>SMARTBILL PRO</strong> (invoicing & business billing app), <strong>SONDARIA</strong> (event decoration platform), <strong>CONNECTO</strong> (real-time chat/video), <strong>INTELLIX MEDIA</strong> (agency branding), and <strong>NEON UNIVERSE</strong> (Canvas visuals).";
+  }
+  if(s.includes("skill")||s.includes("stack")||s.includes("tech")||s.includes("language")||s.includes("python")||s.includes("javascript")){
+    return "Nishu's core stack includes <strong>HTML5 & Modern CSS</strong>, <strong>JavaScript (ES6+)</strong>, <strong>Python</strong>, <strong>SQL/DBMS</strong>, <strong>UI/UX Design</strong>, and <strong>AI Prompt/API Integration</strong>.";
+  }
+  if(s.includes("bca")||s.includes("study")||s.includes("education")||s.includes("who")||s.includes("about")){
+    return "Nishu Gautam is a <strong>Bachelor of Computer Applications (BCA)</strong> student and aspiring full-stack developer passionate about clean web engineering and AI-powered digital products.";
+  }
+  if(s.includes("hire")||s.includes("contact")||s.includes("email")||s.includes("github")||s.includes("collaborat")){
+    return "You can reach Nishu directly at <strong>Ytnishugautam123@gmail.com</strong>, check his repositories on <strong>GitHub (web-nishugautam1)</strong>, or use the Project Inquiry form in the Contact section below!";
+  }
+  return "Great question! Nishu specializes in responsive <strong>Web Development</strong>, <strong>UI/UX Design</strong>, and <strong>AI Web Integrations</strong>. Try asking about his <em>projects</em>, <em>tech stack</em>, or use the <em>AI Project Blueprint</em> generator right next to this chat!";
+}
+
+async function askNishuAi(question){
+  appendMsg(question.replace(/</g,"&lt;"),"user");
+  const thinking=appendMsg("Thinking...","bot");
+
+  if(customGeminiKey){
+    try{
+      const sys="You are Nishu AI, the portfolio assistant for Nishu Gautam (BCA student, web developer, UI/UX designer, AI explorer; email Ytnishugautam123@gmail.com; GitHub web-nishugautam1; projects: Nexus AI, SmartBill Pro, Sondaria, Connecto, Intellix Media, Neon Universe). Answer concisely and professionally in 2-4 sentences.";
+      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(customGeminiKey)}`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[{text:`${sys}\n\nVisitor question: ${question}`}]}]})
+      });
+      const data=await res.json();
+      const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      thinking.textContent=reply||localAiResponse(question);
+      return;
+    }catch(err){
+      thinking.innerHTML=localAiResponse(question);
+      return;
+    }
+  }
+
+  setTimeout(()=>{
+    thinking.innerHTML=localAiResponse(question);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  },320);
+}
+
+chatForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=chatInput.value.trim();
+  if(!q)return;
+  chatInput.value="";
+  askNishuAi(q);
+});
+
+document.querySelectorAll(".chip[data-q]").forEach(btn=>{
+  btn.addEventListener("click",()=>askNishuAi(btn.dataset.q));
+});
+
+document.getElementById("openAiFab").addEventListener("click",()=>{
+  document.getElementById("ai-lab").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>chatInput.focus(),500);
+});
+
+/* AI PROJECT BLUEPRINT GENERATOR */
+const blueprints={
+  "ai-web":{
+    title:"AI-Powered Web Assistant / Dashboard",
+    desc:"Interactive prompt workspace with streaming responses, dark/light glassmorphism UI, and modular analytics cards.",
+    stack:["HTML5 / CSS3","JavaScript ES6+","Gemini API","REST JSON"]
+  },
+  "business":{
+    title:"Business Portal & Smart Billing App",
+    desc:"Customer management, automated invoice generator, clean tax/total calculations, and printable PDF receipts.",
+    stack:["HTML/CSS","JavaScript","SQL / DBMS","Responsive UI"]
+  },
+  "portfolio":{
+    title:"High-Impact Brand / Portfolio Website",
+    desc:"Bento-grid storytelling, interactive project filtering, smooth micro-animations, and SEO-ready semantic markup.",
+    stack:["Semantic HTML","Modern CSS","Vanilla JS","GitHub Pages"]
+  },
+  "automation":{
+    title:"Python Data & Workflow Tool",
+    desc:"Clean data processing scripts, structured validation, and lightweight web interface for quick reporting.",
+    stack:["Python 3","SQL","JSON / CSV","Web UI"]
+  }
+};
+
+const scopeNotes={
+  "mvp":"Fast Launch MVP • Core features & clean responsive UI",
+  "standard":"Full Web App • Multi-view architecture & interactive states",
+  "custom":"Custom Interactive Experience • Bespoke animations & API integration"
+};
+
+let currentBpTitle="AI-Powered Web Assistant / Dashboard";
+
+document.getElementById("generateBpBtn").addEventListener("click",()=>{
+  const type=document.getElementById("bpType").value;
+  const scope=document.getElementById("bpScale").value;
+  const bp=blueprints[type];
+  currentBpTitle=`${bp.title} (${scope.toUpperCase()})`;
+
+  document.getElementById("bpOutput").innerHTML=`
+    <h4>${bp.title}</h4>
+    <p style="color:var(--teal);font-size:11.5px;margin-bottom:6px">${scopeNotes[scope]}</p>
+    <p style="color:var(--muted)">${bp.desc}</p>
+    <div class="bp-tags">${bp.stack.map(t=>`<span>${t}</span>`).join("")}</div>
+    <button class="btn" id="sendBpEmail" style="width:100%;margin-top:6px;padding:9px">Send This Brief to Nishu ↗</button>
+  `;
+  attachBpMail();
+  showToast("AI Architecture Blueprint generated!");
+});
+
+function attachBpMail(){
+  const btn=document.getElementById("sendBpEmail");
+  if(!btn)return;
+  btn.addEventListener("click",()=>{
+    const subject=encodeURIComponent(`Project Inquiry: ${currentBpTitle}`);
+    const body=encodeURIComponent(`Hi Nishu,\n\nI generated a project blueprint on your portfolio for:\n- ${currentBpTitle}\n\nLet's discuss building this!`);
+    window.location.href=`mailto:Ytnishugautam123@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
+attachBpMail();
+
+/* TECH STACK TABS */
+const stackTabs=document.querySelectorAll(".stack-tab");
+const stackCards=document.querySelectorAll("#stackGrid .card");
+stackTabs.forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    stackTabs.forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    const group=tab.dataset.stack;
+    stackCards.forEach(c=>{
+      c.style.display=(group==="all"||c.dataset.group===group)?"block":"none";
+    });
+  });
+});
+
+/* PROJECT FILTER & SEARCH */
 const filters=document.querySelectorAll(".filter");
 const projects=document.querySelectorAll(".project");
-const search=document.getElementById("projectSearch");
+const projectSearch=document.getElementById("projectSearch");
 const noProjects=document.getElementById("noProjects");
-
-let selectedFilter="all";
+let activeFilter="all";
 
 function filterProjects(){
- let visible=0;
- const query=search.value.toLowerCase().trim();
-
- projects.forEach(card=>{
-  const category=card.dataset.category;
-  const name=card.dataset.name;
-  const matchesCategory=selectedFilter==="all"||category===selectedFilter;
-  const matchesSearch=name.includes(query)||card.textContent.toLowerCase().includes(query);
-  const show=matchesCategory&&matchesSearch;
-
-  card.classList.toggle("hide",!show);
-  if(show)visible++;
- });
- noProjects.style.display=visible?"none":"block";
+  let count=0;
+  const q=projectSearch.value.toLowerCase().trim();
+  projects.forEach(card=>{
+    const cat=card.dataset.category;
+    const text=(card.dataset.name+" "+card.textContent).toLowerCase();
+    const show=(activeFilter==="all"||cat===activeFilter)&&text.includes(q);
+    card.classList.toggle("hide",!show);
+    if(show)count++;
+  });
+  noProjects.style.display=count?"none":"block";
 }
-
-filters.forEach(btn=>{
- btn.addEventListener("click",()=>{
+filters.forEach(btn=>btn.addEventListener("click",()=>{
   filters.forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
-  selectedFilter=btn.dataset.filter;
+  activeFilter=btn.dataset.filter;
   filterProjects();
- });
-});
+}));
+projectSearch.addEventListener("input",filterProjects);
 
-search.addEventListener("input",filterProjects);
-
-/* PROJECT DETAILS */
-const descriptions=[
- ["NEXUS AI","An experimental AI assistant dashboard concept featuring an intelligent workspace and futuristic interface."],
- ["SMARTBILL PRO","A billing and invoice management application concept focused on business records, customer information and invoice generation."],
- ["SONDARIA","A celebration and event decoration website concept designed to showcase birthday and anniversary experiences."],
- ["CONNECTO","A communication platform concept exploring random text and video interaction."],
- ["INTELLIX MEDIA","A digital agency and creative branding concept focused on modern web presence."],
- ["NEON UNIVERSE","An experimental digital visual experience inspired by futuristic graphics and creative technology."]
+/* PROJECT MODAL */
+const projectDetails=[
+  {tag:"AI CONCEPT",title:"NEXUS AI",desc:"An experimental AI assistant dashboard concept featuring contextual prompt suggestions, modular data panels, and a distraction-free dark interface.",stack:["JavaScript ES6+","LLM API Architecture","Glassmorphism UI"]},
+  {tag:"WEB APPLICATION",title:"SMARTBILL PRO",desc:"A business billing and invoice management concept designed to track customer records, calculate itemized totals, and generate clean receipts.",stack:["HTML5","CSS3","JavaScript","Database Logic"]},
+  {tag:"CLIENT SHOWCASE",title:"SONDARIA",desc:"A responsive event and celebration decoration platform enabling clients to explore birthday, anniversary, and custom decor themes.",stack:["Responsive Web","CSS Grid","UI/UX Design"]},
+  {tag:"COMMUNICATION PROTOTYPE",title:"CONNECTO",desc:"A peer-to-peer text and video communication concept exploring fast matchmaking, clean controls, and low-latency UI states.",stack:["JavaScript","Real-Time UI","Interactive States"]},
+  {tag:"BRAND SYSTEM",title:"INTELLIX MEDIA",desc:"A digital agency and creative branding concept built around bold typography, structured case-study grids, and conversion-focused CTAs.",stack:["Brand Identity","Modern Typography","Responsive Layout"]},
+  {tag:"CANVAS EXPERIMENT",title:"NEON UNIVERSE",desc:"An interactive HTML5 Canvas particle network simulating node proximity lines, velocity physics, and adaptive theme colors.",stack:["HTML5 Canvas","2D Geometry","Performance JS"]}
 ];
 
-function showProject(index){
- const card=document.querySelectorAll(".project")[index];
- if(!card)return;
-
- document.getElementById("modalTitle").textContent=descriptions[index][0];
- document.getElementById("modalText").textContent=descriptions[index][1];
- document.getElementById("modalImg").src=card.querySelector("img").src;
-
- document.getElementById("modal").classList.add("show");
- document.body.style.overflow="hidden";
+function showProject(i){
+  const p=projectDetails[i];
+  const card=projects[i];
+  if(!p||!card)return;
+  document.getElementById("modalTag").textContent=p.tag;
+  document.getElementById("modalTitle").textContent=p.title;
+  document.getElementById("modalText").textContent=p.desc;
+  document.getElementById("modalImg").src=card.querySelector("img").src;
+  document.getElementById("modalStack").innerHTML=p.stack.map(s=>`<span>${s}</span>`).join("");
+  document.getElementById("modalMailLink").href=`mailto:Ytnishugautam123@gmail.com?subject=${encodeURIComponent("Inquiry about "+p.title)}`;
+  document.getElementById("modal").classList.add("show");
+  document.body.style.overflow="hidden";
 }
-
 function closeModal(){
- document.getElementById("modal").classList.remove("show");
- document.body.style.overflow="";
+  document.getElementById("modal").classList.remove("show");
+  document.body.style.overflow="";
 }
 
-function outsideClose(e){
- if(e.target.id==="modal")closeModal();
-}
+/* COMMAND PALETTE (CTRL+K) */
+const cmdModal=document.getElementById("cmdModal");
+const cmdSearch=document.getElementById("cmdSearch");
+const cmdList=document.getElementById("cmdList");
+const commands=[
+  {label:"🤖 Ask Nishu AI Copilot",action:()=>{closeCmd();document.getElementById("ai-lab").scrollIntoView({behavior:"smooth"});chatInput.focus();}},
+  {label:"🚀 View Featured Projects",action:()=>{closeCmd();document.getElementById("projects").scrollIntoView({behavior:"smooth"});}},
+  {label:"⚡ View Technical Stack",action:()=>{closeCmd();document.getElementById("skills").scrollIntoView({behavior:"smooth"});}},
+  {label:"📋 Copy Email Address",action:()=>{closeCmd();copyEmailAddress();}},
+  {label:"🌓 Toggle Light / Dark Theme",action:()=>{closeCmd();themeBtn.click();}},
+  {label:"💻 Open GitHub Profile",action:()=>{closeCmd();window.open("https://github.com/web-nishugautam1","_blank");}}
+];
 
+function renderCommands(filter=""){
+  cmdList.innerHTML="";
+  commands.filter(c=>c.label.toLowerCase().includes(filter.toLowerCase())).forEach(c=>{
+    const btn=document.createElement("button");
+    btn.className="cmd-item";
+    btn.innerHTML=`<span>${c.label}</span><span class="kbd">↵</span>`;
+    btn.addEventListener("click",c.action);
+    cmdList.appendChild(btn);
+  });
+}
+function openCmd(){
+  cmdModal.classList.add("show");
+  cmdSearch.value="";
+  renderCommands();
+  setTimeout(()=>cmdSearch.focus(),50);
+}
+function closeCmd(){cmdModal.classList.remove("show");}
+
+document.getElementById("cmdOpen").addEventListener("click",openCmd);
+cmdSearch.addEventListener("input",e=>renderCommands(e.target.value));
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();}
+  if(e.key==="Escape"){closeModal();closeCmd();}
 });
 
-/* COPY EMAIL */
-document.getElementById("copyEmail").addEventListener("click",async()=>{
- const email="Ytnishugautam123@gmail.com";
- const btn=document.getElementById("copyEmail");
+/* COPY EMAIL & CONTACT FORM */
+async function copyEmailAddress(){
+  try{
+    await navigator.clipboard.writeText("Ytnishugautam123@gmail.com");
+    showToast("Email copied: Ytnishugautam123@gmail.com");
+  }catch{
+    showToast("Email: Ytnishugautam123@gmail.com");
+  }
+}
+document.getElementById("copyEmail").addEventListener("click",copyEmailAddress);
 
- try{
-  await navigator.clipboard.writeText(email);
-  btn.textContent="Copied ✓";
- }catch(error){
-  btn.textContent="Copy unavailable";
- }
-
- setTimeout(()=>btn.textContent="Copy Email 📋",2000);
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("senderName").value.trim();
+  const email=document.getElementById("senderEmail").value.trim();
+  const topic=document.getElementById("projectTopic").value;
+  const msg=document.getElementById("senderMsg").value.trim();
+  const subject=encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
+  const body=encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nTopic: ${topic}\n\nMessage:\n${msg}`);
+  showToast("Opening email client with your brief...");
+  window.location.href=`mailto:Ytnishugautam123@gmail.com?subject=${subject}&body=${body}`;
 });
 
-/* DYNAMIC YEAR */
 document.getElementById("year").textContent=new Date().getFullYear();
 
 /* PARTICLE NETWORK */
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
-let particles=[];
-let width=0,height=0;
-
-const mobile=matchMedia("(max-width:600px)").matches;
+let pts=[],w=0,h=0;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const particleCount=reduced?0:(mobile?22:55);
+const count=reduced?0:(matchMedia("(max-width:650px)").matches?20:48);
 
-function resizeCanvas(){
- width=canvas.width=innerWidth;
- height=canvas.height=innerHeight;
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;}
+function initPts(){
+  pts=Array.from({length:count},()=>({
+    x:Math.random()*w,y:Math.random()*h,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    r:Math.random()*1.5+1
+  }));
 }
-
-function createParticles(){
- particles=Array.from({length:particleCount},()=>({
-  x:Math.random()*width,
-  y:Math.random()*height,
-  vx:(Math.random()-.5)*.35,
-  vy:(Math.random()-.5)*.35,
-  r:Math.random()*1.7+1
- }));
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(148,163,184,.45)";ctx.fill();
+    for(let j=i+1;j<pts.length;j++){
+      const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<115){
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(139,92,246,${(1-d/115)*.14})`;ctx.stroke();
+      }
+    }
+  });
+  if(!reduced)requestAnimationFrame(draw);
 }
-
-function animate(){
- ctx.clearRect(0,0,width,height);
-
- particles.forEach((p,i)=>{
-  p.x+=p.vx;
-  p.y+=p.vy;
-
-  if(p.x<0||p.x>width)p.vx*=-1;
-  if(p.y<0||p.y>height)p.vy*=-1;
-
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  ctx.fillStyle="rgba(160,185,255,.6)";
-  ctx.fill();
-
-  for(let j=i+1;j<particles.length;j++){
-   const q=particles[j];
-   const dx=p.x-q.x,dy=p.y-q.y;
-   const distance=Math.hypot(dx,dy);
-
-   if(distance<110){
-    ctx.beginPath();
-    ctx.moveTo(p.x,p.y);
-    ctx.lineTo(q.x,q.y);
-    ctx.strokeStyle=`rgba(145,135,220,${(1-distance/110)*.17})`;
-    ctx.stroke();
-   }
-  }
- });
-
- if(!reduced)requestAnimationFrame(animate);
-}
-
-resizeCanvas();
-createParticles();
-if(!reduced)animate();
-
-let resizeTimer;
-window.addEventListener("resize",()=>{
- clearTimeout(resizeTimer);
- resizeTimer=setTimeout(()=>{
-  resizeCanvas();
-  createParticles();
- },150);
-});
+resize();initPts();if(!reduced)draw();
+window.addEventListener("resize",()=>{resize();initPts();});
 </script>
-
 </body>
 </html>
